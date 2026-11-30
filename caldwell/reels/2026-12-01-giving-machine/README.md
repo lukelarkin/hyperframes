@@ -1,6 +1,6 @@
 # 2026-12-01 giving-machine
 
-The edit for the Giving Machine opening reel, Indian Creek Plaza. 2 cuts, 12.5 s each, 1080x1920.
+The edit for the Giving Machine opening reel, Indian Creek Plaza. 3 cuts, 1080x1920. Cut Sax (14.0 s) is the version to post. Cut A and Cut B (12.5 s each) are earlier versions.
 
 This reel was cut before the first template was ready, so it is an ffmpeg edit with a rendered type layer, and has no `index.html` composition. The brief is `../../briefs/2026-12-01-giving-machine.md`. The facts are `../../facts/giving-machine-2026.md`.
 
@@ -25,11 +25,11 @@ caldwell/reels/2026-12-01-giving-machine/build.sh <footage dir> <work dir> <outp
 
 Needs FFmpeg with `zscale` and `minterpolate`, Node with Playwright, Python 3 with NumPy, and the Inter Display font. The 2 slow-motion pieces take a few minutes the first time and are reused after that.
 
-Checked Nov 30, 2026: this script rebuilt both cuts at 12.5 s from the 4 clips' working copies.
+Checked Nov 30, 2026: this script rebuilt all 3 cuts from the 4 clips' working copies.
 
 ## Change the words
 
-Edit the `text`, `size` and `at` (frame number, 30 a second) values in `overlay/cut-a.json`, then run `build.sh` again. On-screen facts come only from `facts/`.
+Edit the `text`, `size` and `at` (frame number, 30 a second) values in `overlay/cut-sax.json`, then run `build.sh` again. A pop or chime in `audio/cut-sax.json` shares its `at` time with the line it lands on, so move both together. On-screen facts come only from `facts/`.
 
 ## Next
 

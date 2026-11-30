@@ -45,19 +45,34 @@ MI="minterpolate=fps=30:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1"
   -c:v libx264 -crf 12 -preset fast "$WORK/A_slow2.mov"
 
 # 3. Type layer (transparent frames) and sound bed for each cut.
-for cut in cut-a cut-b; do
+for cut in cut-sax cut-a cut-b; do
   rm -rf "$WORK/png-$cut"
   node "$HERE/overlay/render.cjs" "$HERE/overlay/$cut.json" "$WORK/png-$cut"
   python3 -I "$HERE/audio/build_audio.py" "$HERE/audio/$cut.json" "$WORK" "$WORK/$cut.wav"
 done
 
-# 4. Assemble. Cuts land at 2.0, 3.5, 6.0, 7.5 and 10.5 s: every one is a beat at 120 BPM.
+# 4. Assemble. Every cut lands on a beat at 120 BPM (a beat is 15 frames).
 BLUR="split[b1][b2];[b2]gblur=sigma=16,format=yuva420p,fade=t=in:st=0:d=0.3:alpha=1,fade=t=out:st=2.7:d=0.5:alpha=1[bl];[b1][bl]overlay=format=auto"
 ENC=(-c:v libx264 -preset slow -crf 17 -profile:v high -pix_fmt yuv420p
   -colorspace bt709 -color_primaries bt709 -color_trc bt709 -r 30
   -c:a aac -b:a 192k -movflags +faststart -shortest)
 
-# Cut A (Crowd)
+# Cut Sax (the version to post): Cut A plus the sax player at 6.0 s, with sound effects. 14.0 s.
+# The sax shot gets a slow push-in. It is scaled up first so the push-in moves smoothly.
+ffmpeg -v error -y -i "$WORK/A.mov" -i "$WORK/C.mov" -i "$WORK/D.mov" -i "$WORK/B.mov" -i "$WORK/end_bg.mov" \
+  -framerate 30 -i "$WORK/png-cut-sax/%04d.png" -i "$WORK/cut-sax.wav" -filter_complex "
+[0:v]trim=start_frame=0:end_frame=60,setpts=PTS-STARTPTS[s1];
+[1:v]split[c1][c2];
+[c1]trim=start_frame=66:end_frame=111,setpts=PTS-STARTPTS[s2];
+[2:v]trim=start_frame=0:end_frame=75,setpts=PTS-STARTPTS[s3];
+[3:v]trim=start_frame=8:end_frame=53,setpts=PTS-STARTPTS,scale=2160:3840:flags=lanczos,zoompan=z='1+0.08*on/44':x='(iw-iw/zoom)*0.5':y='(ih-ih/zoom)*0.3':d=1:s=1080x1920:fps=30,format=yuv420p[s4];
+[c2]trim=start_frame=173:end_frame=218,setpts=PTS-STARTPTS[s5];
+[4:v]trim=start_frame=4,setpts=PTS-STARTPTS,$BLUR,format=yuv420p[s6];
+[s1][s2][s3][s4][s5][s6]concat=n=6:v=1:a=0,fps=30[v];
+[v][5:v]overlay=0:0:format=auto,format=yuv420p[vo]" \
+  -map "[vo]" -map 6:a "${ENC[@]}" "$OUT/giving-machine-cut-sax.mp4"
+
+# Cut A (Crowd). 12.5 s.
 ffmpeg -v error -y -i "$WORK/A.mov" -i "$WORK/C.mov" -i "$WORK/D.mov" -i "$WORK/end_bg.mov" \
   -framerate 30 -i "$WORK/png-cut-a/%04d.png" -i "$WORK/cut-a.wav" -filter_complex "
 [0:v]trim=start_frame=0:end_frame=60,setpts=PTS-STARTPTS[s1];
@@ -70,7 +85,7 @@ ffmpeg -v error -y -i "$WORK/A.mov" -i "$WORK/C.mov" -i "$WORK/D.mov" -i "$WORK/
 [v][4:v]overlay=0:0:format=auto,format=yuv420p[vo]" \
   -map "[vo]" -map 5:a "${ENC[@]}" "$OUT/giving-machine-cut-a-crowd.mp4"
 
-# Cut B (No Faces)
+# Cut B (No Faces). 12.5 s.
 ffmpeg -v error -y -i "$WORK/A.mov" -i "$WORK/A_slow2.mov" -i "$WORK/D.mov" -i "$WORK/B.mov" -i "$WORK/end_bg.mov" \
   -framerate 30 -i "$WORK/png-cut-b/%04d.png" -i "$WORK/cut-b.wav" -filter_complex "
 [0:v]trim=start_frame=0:end_frame=45,setpts=PTS-STARTPTS[s1];
@@ -82,7 +97,7 @@ ffmpeg -v error -y -i "$WORK/A.mov" -i "$WORK/A_slow2.mov" -i "$WORK/D.mov" -i "
 [v][5:v]overlay=0:0:format=auto,format=yuv420p[vo]" \
   -map "[vo]" -map 6:a "${ENC[@]}" "$OUT/giving-machine-cut-b-no-faces.mp4"
 
-for f in "$OUT/giving-machine-cut-a-crowd.mp4" "$OUT/giving-machine-cut-b-no-faces.mp4"; do
+for f in "$OUT"/giving-machine-cut-*.mp4; do
   printf '%s  ' "$f"
   ffprobe -v error -show_entries format=duration -of csv=p=0 "$f"
 done
