@@ -24,6 +24,7 @@ This repository is public. Keep credentials, tokens, private contact details and
 
 - Edits live in this folder. Video stays private: clips and masters never go in git (`.gitignore` covers `assets/`, `renders/` and video files). See `README.md` for where they live and why.
 - Zero real plaza footage enters a Claude session until the manager answers the open data question. Until then, use `scripts/make-test-clips.sh`.
+- Filming: the plaza and the downtown shops are public places. Anyone there may appear in a reel, kids and teens included. No separate clearance step. Every post still goes through the marketing manager.
 - Work only inside `caldwell/`. Every other path in this repo is upstream HyperFrames.
 
 ## Layout

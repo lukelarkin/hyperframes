@@ -40,7 +40,7 @@ Decided Nov 30, 2026: edits live here, video stays private.
 - This folder holds the edit: compositions, variables, briefs, facts and the log.
 - Clips and rendered masters stay off GitHub, in the team's private project files and on the editor's Mac (`Reels-Inbox` for selects, `Reels-Outbox` for masters).
 - Each reel's brief lists its clips by filename, so an edit can be rebuilt from the private copies.
-- `.gitignore` in this folder blocks video files. Reasons: GitHub rejects files over 100 MB, this repo's guard rejects any plain file over 500 KB, Git LFS pushes to a fork count against the parent repository's storage, and public video shows guests' faces.
+- `.gitignore` in this folder blocks video files. Reasons: GitHub rejects files over 100 MB, this repo's guard rejects any plain file over 500 KB, and Git LFS pushes to a fork count against the parent repository's storage.
 
 ## Staying in sync with upstream
 
