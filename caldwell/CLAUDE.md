@@ -22,7 +22,7 @@ This repository is public. Keep credentials, tokens, private contact details and
 
 ## Footage and privacy
 
-- Video files stay out of git for now (`.gitignore` covers `assets/`, `renders/` and video files). See `README.md` for why, and for the open storage decision.
+- Edits live in this folder. Video stays private: clips and masters never go in git (`.gitignore` covers `assets/`, `renders/` and video files). See `README.md` for where they live and why.
 - Zero real plaza footage enters a Claude session until the manager answers the open data question. Until then, use `scripts/make-test-clips.sh`.
 - Work only inside `caldwell/`. Every other path in this repo is upstream HyperFrames.
 

@@ -35,9 +35,12 @@ npx hyperframes@0.10.2 render --output renders/happening-now-sample-12s.mp4
 
 ## Footage and large files
 
-- Video files are ignored by `.gitignore` in this folder. Raw footage is too large for git: GitHub rejects files over 100 MB, and this repo's own guard rejects any plain file over 500 KB.
-- Git LFS is the wrong tool here: LFS pushes to a fork count against the parent repository's storage, which belongs to the upstream project.
-- Until a storage decision is made, footage and rendered masters live outside git, and each reel folder lists its clips by filename in its brief.
+Decided Nov 30, 2026: edits live here, video stays private.
+
+- This folder holds the edit: compositions, variables, briefs, facts and the log.
+- Clips and rendered masters stay off GitHub, in the team's private project files and on the editor's Mac (`Reels-Inbox` for selects, `Reels-Outbox` for masters).
+- Each reel's brief lists its clips by filename, so an edit can be rebuilt from the private copies.
+- `.gitignore` in this folder blocks video files. Reasons: GitHub rejects files over 100 MB, this repo's guard rejects any plain file over 500 KB, Git LFS pushes to a fork count against the parent repository's storage, and public video shows guests' faces.
 
 ## Staying in sync with upstream
 
