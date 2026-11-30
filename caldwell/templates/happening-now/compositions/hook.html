@@ -1,0 +1,116 @@
+<!-- HOOK CARD: on screen at frame 0. Caps hook, then a deadline chip. Bridges the first cut. -->
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+    }
+    #hook-inner {
+      position: absolute;
+      inset: 0;
+    }
+    #hook-scrim {
+      /* A soft dark pool behind the words only, so the hook reads over any footage. */
+      position: absolute;
+      left: 0;
+      top: 60px;
+      width: 1080px;
+      height: 1010px;
+      background: radial-gradient(
+        ellipse 72% 50% at 50% 50%,
+        rgba(3, 8, 20, 0.55) 0%,
+        rgba(3, 8, 20, 0) 100%
+      );
+    }
+    #hook-block {
+      position: absolute;
+      /* Everything sits between 288 and 840 px down, the band every app leaves clear at full width. */
+      left: 140px;
+      top: 296px;
+      width: 728px;
+      height: 540px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 22px;
+    }
+    #hook-text {
+      font-family: "League Gothic", sans-serif;
+      font-size: 208px;
+      line-height: 0.9;
+      letter-spacing: 0.005em;
+      text-transform: uppercase;
+      text-align: center;
+      text-wrap: balance;
+      color: #fff;
+      -webkit-text-stroke: 10px var(--outline, #0b1d3a);
+      paint-order: stroke fill;
+      text-shadow: 0 10px 34px rgba(0, 0, 0, 0.45);
+    }
+    #hook-chip-wrap {
+      overflow: hidden;
+      border-radius: 12px;
+    }
+    #hook-chip {
+      padding: 14px 26px 12px;
+      background: var(--accent, #ffc83d);
+      color: var(--outline, #0b1d3a);
+      font-family: "Inter", sans-serif;
+      font-weight: 900;
+      font-size: 40px;
+      line-height: 1.05;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+      text-transform: uppercase;
+      text-align: center;
+      border-radius: 12px;
+    }
+  </style>
+  <div id="root" data-composition-id="hook" data-width="1080" data-height="1920">
+    <div id="hook-clip" class="clip" data-start="0" data-duration="2.6" data-track-index="0">
+      <div id="hook-inner">
+        <div id="hook-scrim" data-layout-ignore></div>
+        <div id="hook-block">
+          <div id="hook-text" data-var-text="hook">HAPPENING NOW.</div>
+          <div id="hook-chip-wrap">
+            <div id="hook-chip" data-var-text="deadline">DEADLINE GOES HERE</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      // Frame 0 already shows the hook (it is the thumbnail). It lands, then stays dead still.
+      tl.fromTo(
+        "#hook-text",
+        { scale: 1.05, opacity: 1 },
+        { scale: 1, opacity: 1, duration: 0.36, ease: "expo.out" },
+        0,
+      );
+      tl.fromTo(
+        "#hook-chip",
+        { yPercent: 110 },
+        { yPercent: 0, duration: 0.34, ease: "power4.out" },
+        0.3,
+      );
+      // Exit: one move, faster than the entrance.
+      tl.fromTo(
+        "#hook-block",
+        { y: 0 },
+        { y: -46, duration: 0.18, ease: "power3.in", immediateRender: false },
+        2.4,
+      );
+      tl.fromTo(
+        "#hook-inner",
+        { opacity: 1 },
+        { opacity: 0, duration: 0.18, ease: "power3.in", immediateRender: false },
+        2.4,
+      );
+      window.__timelines["hook"] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,101 @@
+<!-- FACT CARD: 4 short lines, left-aligned, held about 3 s. The footage keeps playing under a scrim. -->
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+    }
+    #factcard-scrim {
+      position: absolute;
+      inset: 0;
+      background: rgba(4, 10, 24, 0.66);
+    }
+    #factcard-block {
+      position: absolute;
+      left: 120px;
+      top: 322px;
+      width: 768px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+    .factcard-row {
+      display: flex;
+      align-items: stretch;
+      gap: 26px;
+    }
+    .factcard-bar {
+      flex: 0 0 14px;
+      border-radius: 6px;
+      background: var(--accent, #ffc83d);
+    }
+    .factcard-text {
+      padding: 4px 0 0;
+      font-family: "League Gothic", sans-serif;
+      font-size: 100px;
+      line-height: 1;
+      letter-spacing: 0.012em;
+      text-transform: uppercase;
+      color: #fff;
+    }
+  </style>
+  <div id="root" data-composition-id="factcard" data-width="1080" data-height="1920">
+    <div id="factcard-scrim"></div>
+    <div id="factcard-clip" class="clip" data-start="0" data-duration="3.3" data-track-index="0">
+      <div id="factcard-block">
+        <div class="factcard-row" id="factcard-row1">
+          <div class="factcard-bar"></div>
+          <div class="factcard-text" data-var-text="fact1">DAY · START TO END</div>
+        </div>
+        <div class="factcard-row" id="factcard-row2">
+          <div class="factcard-bar"></div>
+          <div class="factcard-text" data-var-text="fact2">STREET ADDRESS</div>
+        </div>
+        <div class="factcard-row" id="factcard-row3">
+          <div class="factcard-bar"></div>
+          <div class="factcard-text" data-var-text="fact3">COST LINE</div>
+        </div>
+        <div class="factcard-row" id="factcard-row4">
+          <div class="factcard-bar"></div>
+          <div class="factcard-text" data-var-text="fact4">PARKING LINE</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      // Pattern break: the picture dims in 4 frames and all 4 lines are readable by 0.4 s.
+      tl.fromTo(
+        "#factcard-scrim",
+        { opacity: 0 },
+        { opacity: 1, duration: 0.13, ease: "power2.out" },
+        0,
+      );
+      ["#factcard-row1", "#factcard-row2", "#factcard-row3", "#factcard-row4"].forEach(
+        function (row, i) {
+          tl.fromTo(
+            row,
+            { opacity: 0, x: -34 },
+            { opacity: 1, x: 0, duration: 0.24, ease: "power4.out" },
+            0.04 + i * 0.05,
+          );
+        },
+      );
+      tl.fromTo(
+        "#factcard-block",
+        { opacity: 1 },
+        { opacity: 0, duration: 0.12, ease: "power3.in", immediateRender: false },
+        3.16,
+      );
+      tl.fromTo(
+        "#factcard-scrim",
+        { opacity: 1 },
+        { opacity: 0, duration: 0.12, ease: "power3.in", immediateRender: false },
+        3.16,
+      );
+      window.__timelines["factcard"] = tl;
+    })();
+  </script>
+</template>
