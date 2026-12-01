@@ -32,6 +32,7 @@ mezz A DJI_20251202_115321_140_video.mov
 mezz B DJI_20251202_113017_161_video.MP4
 mezz C DJI_20251202_121350_352_video.MP4
 mezz D DJI_20251202_115514_820_video.MP4
+mezz E DJI_20251202_113359_258_video.MP4
 
 # 2. Two retimed pieces. Both are slow to compute, so they are kept once built.
 MI="minterpolate=fps=30:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1"
@@ -44,11 +45,14 @@ MI="minterpolate=fps=30:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1"
   -vf "trim=start_frame=45:end_frame=74,setpts=(PTS-STARTPTS)*64/29,$MI,trim=end_frame=60,setpts=PTS-STARTPTS" \
   -c:v libx264 -crf 12 -preset fast "$WORK/A_slow2.mov"
 
-# 3. Type layer (transparent frames) and sound bed for each cut.
-for cut in cut-sax cut-a cut-b; do
+# 3. Type layer (transparent frames) for each cut, then the sound beds.
+#    cut-skate-music is the same picture as cut-skate with the music track under it.
+for cut in cut-skate cut-sax cut-a cut-b; do
   rm -rf "$WORK/png-$cut"
   node "$HERE/overlay/render.cjs" "$HERE/overlay/$cut.json" "$WORK/png-$cut"
-  python3 -I "$HERE/audio/build_audio.py" "$HERE/audio/$cut.json" "$WORK" "$WORK/$cut.wav"
+done
+for bed in cut-skate cut-skate-music cut-sax cut-a cut-b; do
+  python3 -I "$HERE/audio/build_audio.py" "$HERE/audio/$bed.json" "$WORK" "$WORK/$bed.wav" "$FOOTAGE"
 done
 
 # 4. Assemble. Every cut lands on a beat at 120 BPM (a beat is 15 frames).
@@ -57,7 +61,30 @@ ENC=(-c:v libx264 -preset slow -crf 17 -profile:v high -pix_fmt yuv420p
   -colorspace bt709 -color_primaries bt709 -color_trc bt709 -r 30
   -c:a aac -b:a 192k -movflags +faststart -shortest)
 
-# Cut Sax (the version to post): Cut A plus the sax player at 6.0 s, with sound effects. 14.0 s.
+# Cut Skate (the version to post). 16.0 s, 32 beats. Built twice: with the music track, and without.
+# Shot 2 is the Light the World sign, reframed so the words sit below it.
+# The skate shot is a still photo with a slow zoom toward the skaters. It is scaled up first so the zoom moves smoothly.
+skate() {
+  ffmpeg -v error -y -i "$WORK/A.mov" -i "$WORK/E.mov" -i "$WORK/D.mov" -i "$WORK/B.mov" -i "$WORK/C.mov" -i "$WORK/end_bg.mov" \
+  -loop 1 -framerate 30 -t 2 -i "$FOOTAGE/ice-ribbon-skaters-photo.jpg" \
+  -framerate 30 -i "$WORK/png-cut-skate/%04d.png" -i "$1" -filter_complex "
+[0:v]trim=start_frame=0:end_frame=60,setpts=PTS-STARTPTS[s1];
+[1:v]trim=start_frame=2:end_frame=47,setpts=PTS-STARTPTS,crop=900:1600:95:320,scale=1080:1920:flags=lanczos,setsar=1,format=yuv420p[s2];
+[2:v]trim=start_frame=0:end_frame=75,setpts=PTS-STARTPTS[s3];
+[3:v]trim=start_frame=8:end_frame=53,setpts=PTS-STARTPTS,scale=2160:3840:flags=lanczos,zoompan=z='1+0.08*on/44':x='(iw-iw/zoom)*0.5':y='(ih-ih/zoom)*0.3':d=1:s=1080x1920:fps=30,setsar=1,format=yuv420p[s4];
+[4:v]trim=start_frame=173:end_frame=218,setpts=PTS-STARTPTS[s5];
+[5:v]split[e1][e2];
+[e1]trim=start_frame=4:end_frame=94,setpts=PTS-STARTPTS,split[b1][b2];[b2]gblur=sigma=16,format=yuva420p,fade=t=in:st=0:d=0.3:alpha=1[bl];[b1][bl]overlay=format=auto,format=yuv420p[s6];
+[6:v]scale=2160:3840:flags=lanczos,zoompan=z='1.35+0.2*on/59':x='iw*(0.47-0.5/zoom)':y=0:d=1:s=1080x1920:fps=30,unsharp=5:5:0.6,trim=end_frame=60,setpts=PTS-STARTPTS,setsar=1,format=yuv420p[s7];
+[e2]trim=start_frame=94,setpts=PTS-STARTPTS[s8];
+[s1][s2][s3][s4][s5][s6][s7][s8]concat=n=8:v=1:a=0,fps=30[v];
+[v][7:v]overlay=0:0:format=auto,format=yuv420p[vo]" \
+  -map "[vo]" -map 8:a "${ENC[@]}" "$2"
+}
+skate "$WORK/cut-skate-music.wav" "$OUT/giving-machine-cut-skate-music.mp4"
+skate "$WORK/cut-skate.wav" "$OUT/giving-machine-cut-skate.mp4"
+
+# Cut Sax (earlier version): Cut A plus the sax player at 6.0 s, with sound effects. 14.0 s.
 # The sax shot gets a slow push-in. It is scaled up first so the push-in moves smoothly.
 ffmpeg -v error -y -i "$WORK/A.mov" -i "$WORK/C.mov" -i "$WORK/D.mov" -i "$WORK/B.mov" -i "$WORK/end_bg.mov" \
   -framerate 30 -i "$WORK/png-cut-sax/%04d.png" -i "$WORK/cut-sax.wav" -filter_complex "

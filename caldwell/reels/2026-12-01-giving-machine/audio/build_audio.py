@@ -1,8 +1,9 @@
 """Lay the sound bed for one cut.
 
-    build_audio.py <plan.json> <work dir> <out.wav>
+    build_audio.py <plan.json> <work dir> <out.wav> [footage dir]
 
-The plan lists pieces of the clips' own sound ("src") and synthesized effects ("sfx").
+The plan lists pieces of the clips' own sound ("src"), synthesized effects ("sfx") and, for a
+music version, one track from the private footage folder ("music"), retimed so its beats land on the cuts.
 Every effect is generated here from sine waves and noise, so the bed carries no licensed audio.
 Effect pitches sit in D major, so they agree with a D major music track.
 """
@@ -16,6 +17,7 @@ import numpy as np
 
 SR = 48000
 PLAN, WORK, OUT = sys.argv[1], sys.argv[2], sys.argv[3]
+FOOTAGE = sys.argv[4] if len(sys.argv) > 4 else WORK
 
 _clips = {}
 
@@ -141,12 +143,36 @@ def natural(item):
     return fade(x, item.get("fi", 0.03), item.get("fo", 0.03))
 
 
+def music(item, total):
+    """Decode the track at the reel's tempo, then take the stretch that starts on its first beat."""
+    stretch = item["tempo_to"] / item["tempo_from"]
+    raw = subprocess.run(
+        ["ffmpeg", "-v", "error", "-i", f"{FOOTAGE}/{item['music']}", "-af", f"atempo={stretch:.6f}"]
+        + ["-ac", "2", "-ar", str(SR), "-f", "s16le", "-"],
+        capture_output=True,
+        check=True,
+    ).stdout
+    x = np.frombuffer(raw, dtype=np.int16).astype(np.float32).reshape(-1, 2) / 32768
+    start = int(item["t0"] * SR)
+    x = x[start : start + int((total - item["at"]) * SR)].copy() * db(item.get("gain", 0))
+    return fade(x, item.get("fi", 0.01), item.get("fo", 0.4))
+
+
+def loudness(path):
+    report = subprocess.run(
+        ["ffmpeg", "-hide_banner", "-i", path, "-af", "ebur128", "-f", "null", "-"], capture_output=True, text=True
+    ).stderr
+    return float(report.rsplit("I:", 1)[1].split("LUFS")[0])
+
+
 with open(PLAN) as fh:
     plan = json.load(fh)
 mix = np.zeros((int(plan["frames"] / 30 * SR), 2), np.float32)
 for index, item in enumerate(plan["audio"]):
     if "sfx" in item:
         piece, at = effect(item, index)
+    elif "music" in item:
+        piece, at = music(item, plan["frames"] / 30), item["at"]
     else:
         piece, at = natural(item), item["at"]
     start = int(at * SR)
@@ -164,3 +190,15 @@ with wave.open(OUT, "wb") as out:
     out.setsampwidth(2)
     out.setframerate(SR)
     out.writeframes((mix * 32767).astype(np.int16).tobytes())
+
+# A music version is brought up to a set loudness, with a limiter to catch the peaks.
+if "target_lufs" in plan:
+    gain = plan["target_lufs"] - loudness(OUT)
+    leveled = OUT + ".leveled.wav"
+    subprocess.run(
+        ["ffmpeg", "-v", "error", "-y", "-i", OUT]
+        + ["-af", f"volume={gain:.2f}dB,alimiter=limit=0.84:attack=3:release=60:level=false", leveled],
+        check=True,
+    )
+    subprocess.run(["mv", leveled, OUT], check=True)
+    print("leveled by", round(gain, 2), "dB to", loudness(OUT), "LUFS")

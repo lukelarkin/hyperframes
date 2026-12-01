@@ -12,3 +12,10 @@
 - Charities, 2026: Assistance League of Boise (Canyon County branch), Catholic Charities of Idaho, JEMfriends, Jesse Tree, Treasure Valley Family YMCA, Water for Good, Academy for Creating Enterprise | source: https://givingmachinesidaho.com/ | checked: 2026-11-30
 - Parking: placeholder. Not verified.
 - Food: placeholder. Not verified.
+
+# Ice ribbon, 2026 to 2027 season
+
+- Name in use: "Idaho's only ice ribbon" | source: https://www.indiancreekplaza.com/ice-skating | checked: 2026-11-30
+- Season: open daily Nov 20, 2026 through Feb 14, 2027, weather permitting | source: https://www.indiancreekplaza.com/ice-skating | checked: 2026-11-30
+- Sessions: ticketed skate sessions, booked ahead. Session times for Nov 20 to Jan 3 are published as an image on the page | source: https://www.indiancreekplaza.com/ice-skating | checked: 2026-11-30
+- OPEN: the session times on Dec 1 are in an image and were not read. Copy them from the page before they go in a caption.
