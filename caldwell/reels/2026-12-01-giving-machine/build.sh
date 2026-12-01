@@ -3,7 +3,7 @@
 #
 #   build.sh <footage dir> <work dir> <output dir>
 #
-# The footage dir holds the 4 phone clips named in the brief's clip list.
+# The footage dir holds the phone clips and the music track named in the brief's clip list.
 # Nothing this script writes belongs in git: point the work and output dirs outside the repo,
 # or at this folder's ignored assets/ and renders/.
 # Needs: ffmpeg (with zscale and minterpolate), node with playwright, python3 with numpy,
@@ -33,6 +33,10 @@ mezz B DJI_20251202_113017_161_video.MP4
 mezz C DJI_20251202_121350_352_video.MP4
 mezz D DJI_20251202_115514_820_video.MP4
 mezz E DJI_20251202_113359_258_video.MP4
+# The skating clip is a standard-range phone video, so it skips the HDR mapping.
+[ -f "$WORK/F.mov" ] || ffmpeg -v error -y -i "$FOOTAGE/IMG_0263.mov" -map 0:v:0 -map 0:a:0 \
+  -vf "fps=30,scale=1080:1920:flags=lanczos,setsar=1,format=yuv420p" \
+  -c:v libx264 -crf 12 -preset fast -c:a pcm_s16le -ar 48000 "$WORK/F.mov"
 
 # 2. Two retimed pieces. Both are slow to compute, so they are kept once built.
 MI="minterpolate=fps=30:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1"
@@ -63,10 +67,10 @@ ENC=(-c:v libx264 -preset slow -crf 17 -profile:v high -pix_fmt yuv420p
 
 # Cut Skate (the version to post). 16.0 s, 32 beats. Built twice: with the music track, and without.
 # Shot 2 is the Light the World sign, reframed so the words sit below it.
-# The skate shot is a still photo with a slow zoom toward the skaters. It is scaled up first so the zoom moves smoothly.
+# The skate shot is cropped in on the skaters, anchored top left so they stay in frame and the words sit above their heads.
 skate() {
   ffmpeg -v error -y -i "$WORK/A.mov" -i "$WORK/E.mov" -i "$WORK/D.mov" -i "$WORK/B.mov" -i "$WORK/C.mov" -i "$WORK/end_bg.mov" \
-  -loop 1 -framerate 30 -t 2 -i "$FOOTAGE/ice-ribbon-skaters-photo.jpg" \
+  -i "$WORK/F.mov" \
   -framerate 30 -i "$WORK/png-cut-skate/%04d.png" -i "$1" -filter_complex "
 [0:v]trim=start_frame=0:end_frame=60,setpts=PTS-STARTPTS[s1];
 [1:v]trim=start_frame=2:end_frame=47,setpts=PTS-STARTPTS,crop=900:1600:95:320,scale=1080:1920:flags=lanczos,setsar=1,format=yuv420p[s2];
@@ -75,7 +79,7 @@ skate() {
 [4:v]trim=start_frame=173:end_frame=218,setpts=PTS-STARTPTS[s5];
 [5:v]split[e1][e2];
 [e1]trim=start_frame=4:end_frame=94,setpts=PTS-STARTPTS,split[b1][b2];[b2]gblur=sigma=16,format=yuva420p,fade=t=in:st=0:d=0.3:alpha=1[bl];[b1][bl]overlay=format=auto,format=yuv420p[s6];
-[6:v]scale=2160:3840:flags=lanczos,zoompan=z='1.35+0.2*on/59':x='iw*(0.47-0.5/zoom)':y=0:d=1:s=1080x1920:fps=30,unsharp=5:5:0.6,trim=end_frame=60,setpts=PTS-STARTPTS,setsar=1,format=yuv420p[s7];
+[6:v]trim=start_frame=5:end_frame=65,setpts=PTS-STARTPTS,crop=900:1600:0:0,scale=1080:1920:flags=lanczos,setsar=1,format=yuv420p[s7];
 [e2]trim=start_frame=94,setpts=PTS-STARTPTS[s8];
 [s1][s2][s3][s4][s5][s6][s7][s8]concat=n=8:v=1:a=0,fps=30[v];
 [v][7:v]overlay=0:0:format=auto,format=yuv420p[vo]" \

@@ -6,7 +6,7 @@ This reel was cut before the first template was ready, so it is an ffmpeg edit w
 
 | Path                         | Holds                                                                                                 |
 | ---------------------------- | ----------------------------------------------------------------------------------------------------- |
-| `build.sh`                   | Rebuilds every cut from the private clips, photo and music track                                      |
+| `build.sh`                   | Rebuilds every cut from the private clips and music track                                             |
 | `overlay/overlay.html`       | The type layer: caps, outline, pill, pop-in timing                                                    |
 | `overlay/render.cjs`         | Renders the type layer to transparent frames with Playwright                                          |
 | `overlay/cut-skate.json`     | Words, sizes and frame timings for Cut Skate                                                          |
@@ -28,7 +28,7 @@ Clips and masters are private and stay out of git. Point the script at the priva
 caldwell/reels/2026-12-01-giving-machine/build.sh <footage dir> <work dir> <output dir>
 ```
 
-The footage folder holds the 5 clips, `ice-ribbon-skaters-photo.jpg` and `hometown-holiday-suno.wav`.
+The footage folder holds the 6 clips and `hometown-holiday-suno.wav`.
 
 Needs FFmpeg with `zscale` and `minterpolate`, Node with Playwright, Python 3 with NumPy, and the Inter Display font. The 2 slow-motion pieces take a few minutes the first time and are reused after that.
 
