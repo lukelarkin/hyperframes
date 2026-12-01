@@ -1,0 +1,149 @@
+{
+  "frames": 420,
+  "dim": [
+    [0, 0],
+    [270, 0],
+    [278, 1],
+    [354, 1],
+    [364, 0.35],
+    [396, 0.35],
+    [418, 0]
+  ],
+  "beats": [
+    {
+      "top": 760,
+      "end": 60,
+      "lines": [
+        {
+          "text": "Giving Machine",
+          "cls": "w",
+          "size": 110,
+          "at": 0,
+          "settle": true
+        },
+        {
+          "text": "Opens today.",
+          "cls": "p",
+          "size": 104,
+          "at": 0,
+          "settle": true,
+          "rot": -2
+        }
+      ]
+    },
+    {
+      "top": 760,
+      "end": 105,
+      "lines": [
+        {
+          "text": "A vending machine",
+          "cls": "w",
+          "size": 89,
+          "at": 68
+        },
+        {
+          "text": "in reverse.",
+          "cls": "p",
+          "size": 104,
+          "at": 74,
+          "rot": -2
+        }
+      ]
+    },
+    {
+      "top": 720,
+      "end": 180,
+      "lines": [
+        {
+          "text": "You pick a gift.",
+          "cls": "w",
+          "size": 102,
+          "at": 107
+        },
+        {
+          "text": "Someone in need",
+          "cls": "w",
+          "size": 102,
+          "at": 127
+        },
+        {
+          "text": "gets it.",
+          "cls": "p",
+          "size": 104,
+          "at": 133,
+          "rot": -2
+        }
+      ]
+    },
+    {
+      "top": 760,
+      "end": 270,
+      "lines": [
+        {
+          "text": "100% goes",
+          "cls": "w",
+          "size": 132,
+          "at": 226
+        },
+        {
+          "text": "to charity.",
+          "cls": "p",
+          "size": 116,
+          "at": 231,
+          "rot": -2
+        }
+      ]
+    },
+    {
+      "top": 620,
+      "end": 360,
+      "fadeOut": 5,
+      "lines": [
+        {
+          "text": "Indian Creek Plaza",
+          "cls": "p",
+          "size": 82,
+          "at": 274,
+          "rot": -2
+        },
+        {
+          "text": "Dec 1 to 14",
+          "cls": "w",
+          "size": 124,
+          "at": 280
+        },
+        {
+          "text": "Daily till 9 PM",
+          "cls": "w",
+          "size": 104,
+          "at": 286
+        },
+        {
+          "text": "Gifts from $9",
+          "cls": "w",
+          "size": 104,
+          "at": 292
+        }
+      ]
+    },
+    {
+      "top": 760,
+      "end": 421,
+      "lines": [
+        {
+          "text": "Send this to who",
+          "cls": "w",
+          "size": 98,
+          "at": 361
+        },
+        {
+          "text": "you’re bringing.",
+          "cls": "p",
+          "size": 98,
+          "at": 367,
+          "rot": -2
+        }
+      ]
+    }
+  ]
+}
