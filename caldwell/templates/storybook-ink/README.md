@@ -19,7 +19,7 @@ Why this one: it is the handmade, human layer that 2026 to 2027 audiences reward
 4. Labels are 2 to 5 words, in the plaza's voice, written on in 0.4 to 0.5 s.
 5. Track any mark that sits on a person (`tools/track.py`). An untracked circle drifting off a face reads as a mistake.
 6. Words follow the house rules: facts only from `facts/`, inside the safe band, readable on a phone.
-7. The event's look belongs to the team's designer. Ink and film looks sit inside that look, as the editor's own style. Pitch a new look with a mood board before it ships.
+7. Honor the brand kit: logo, colors, type. The look itself is built here, in code, not from a template tool. Show a new look as a real render and frame sheet before it ships.
 8. Every reel opens or closes on the designer's logo intro. The demo's static logo card is a stand-in until that file is in `assets/`.
 
 ## Make one
