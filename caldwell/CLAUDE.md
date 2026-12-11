@@ -16,7 +16,7 @@ This repository is public. Keep credentials, tokens, private contact details and
 7. 1 emotion, 1 pull, 1 business named, 1 face with a name. Send line on the last shot. The last shot is the first shot again.
 8. All words inside the safe band (see `DESIGN.md`) and readable with the sound off.
 9. ICP voice: warm, playful, hometown. Leave out: magical, unforgettable, don't miss, hidden gem.
-10. Effects budget per reel: 1 transition family and 1 type style.
+10. Effects budget per reel: 1 transition family, 1 type style, 1 look preset (`tools/look.sh`), and at most 3 ink moments.
 11. Before reporting: run `npx hyperframes check`, look at the snapshot sheets, run the Masterclass section 8 list, and name the likeliest drop-off point.
 12. Version 1 goes to the marketing manager. A third revision is the signal to ship or drop.
 
@@ -32,11 +32,12 @@ This repository is public. Keep credentials, tokens, private contact details and
 ```
 briefs/      1 Reel Brief per reel
 facts/       verified facts, each with source and date checked
-templates/   reusable compositions (1 of 6 built: happening-now)
+templates/   reusable compositions (2 built: happening-now, storybook-ink)
 reels/       1 folder per reel, copied from a template
 log/         reel-log.csv, 3 numbers per reel
 samples/     frame sheets from test renders
 scripts/     helpers (test clips)
+tools/       look.sh (film look), ramp.py (speed ramp), track.py (point tracking), temp_music.py
 ```
 
 ## Make a reel
