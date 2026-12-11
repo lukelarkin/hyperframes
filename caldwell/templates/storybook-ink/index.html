@@ -1,0 +1,396 @@
+<!doctype html>
+<!-- storybook-ink · 11.61 s · 1080x1920 · 30 fps · 24 beats at 124 BPM (1 beat = 0.483871 s)
+     A hand-drawn ink layer over real footage: marks draw themselves on like a pen, then boil.
+     Filled here as the Silent Disco ink demo (2026 recap footage). To reuse: copy this folder to
+     reels/<date>-<slug>/, run your prep (tools/ramp.py, tools/look.sh) into assets/s1..s5.mp4,
+     then change the 5 marked blocks: TITLE, SHOT 2 to 4 ink, END CARD. Words come from facts/ only.
+     Beat map: 0 s1 drone whoosh lands on the drop | 2.903 s2 crowd, ink circle on the headphones
+     | 4.839 s3 DJ, ink label | 6.290 s4 skater, big words with ink underline
+     | 7.742 s5 neon wall, ramp slams into the card | 8.710 end card, ink circle on the date | 11.613 bar line. -->
+<html lang="en" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <script src="ink.js"></script>
+    <!-- tracks/*.js come from tools/track.py; delete a line if that shot has no tracked mark -->
+    <script src="tracks/s2.js"></script>
+    <script src="tracks/s3.js"></script>
+    <style>
+      @font-face {
+        font-family: "Jost";
+        src: url("fonts/Jost-700-normal.woff2") format("woff2");
+        font-weight: 700;
+        font-display: block;
+      }
+      @font-face {
+        font-family: "Satisfy";
+        src: url("fonts/Satisfy-400-normal.woff2") format("woff2");
+        font-weight: 400;
+        font-display: block;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #000;
+      }
+      #root {
+        position: relative;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #000;
+        --ink: #ffffff;
+        --glow: #7df9ff;
+        --brand: #005f86;
+        --card: #e8dccb;
+      }
+      .shot {
+        position: absolute;
+        inset: 0;
+        overflow: hidden;
+      }
+      .shot video {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 1080px;
+        height: 1920px;
+        object-fit: cover;
+      }
+      .title {
+        position: absolute;
+        left: 120px;
+        width: 840px;
+        text-align: center;
+        font-family: "Jost", sans-serif;
+        font-weight: 700;
+        text-transform: uppercase;
+        color: #fff;
+        line-height: 0.95;
+        letter-spacing: 0.01em;
+        text-shadow: 0 6px 30px rgba(0, 0, 0, 0.55);
+      }
+      .ink-label {
+        position: absolute;
+        font-family: "Satisfy", cursive;
+        font-size: 92px;
+        line-height: 1;
+        white-space: nowrap;
+        color: var(--ink);
+        opacity: 0;
+        text-shadow:
+          0 0 8px var(--glow),
+          0 0 22px var(--glow);
+        transform-origin: 0 50%;
+      }
+      .layer {
+        position: absolute;
+        inset: 0;
+        width: 1080px;
+        height: 1920px;
+        pointer-events: none;
+      }
+      #endcard {
+        position: absolute;
+        inset: 0;
+        background: var(--card);
+      }
+      #endcard-logo {
+        position: absolute;
+        left: 0;
+        top: -560px;
+        width: 1080px;
+        height: 1920px;
+      }
+      #ec-title {
+        top: 630px;
+        font-size: 128px;
+        color: var(--brand);
+        text-shadow: none;
+      }
+      #ec-date {
+        top: 900px;
+        font-size: 84px;
+        color: var(--brand);
+        text-shadow: none;
+      }
+      #ec-time {
+        top: 1030px;
+        font-size: 54px;
+        color: var(--brand);
+        text-shadow: none;
+        letter-spacing: 0.04em;
+      }
+      #ec-send {
+        top: 1130px;
+        font-size: 40px;
+        color: var(--brand);
+        text-shadow: none;
+        letter-spacing: 0.08em;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="11.613"
+      data-width="1080"
+      data-height="1920"
+    >
+      <!-- PICTURE: 5 graded selects on the beat grid -->
+      <div class="shot" id="w1" style="z-index: 1">
+        <video
+          id="v1"
+          class="clip"
+          data-start="0"
+          data-duration="2.903"
+          data-track-index="0"
+          src="assets/s1.mp4"
+          playsinline
+          muted
+        ></video>
+      </div>
+      <div class="shot" id="w2" style="z-index: 2">
+        <video
+          id="v2"
+          class="clip"
+          data-start="2.903"
+          data-duration="1.936"
+          data-track-index="0"
+          src="assets/s2.mp4"
+          playsinline
+          muted
+        ></video>
+      </div>
+      <div class="shot" id="w3" style="z-index: 3">
+        <video
+          id="v3"
+          class="clip"
+          data-start="4.839"
+          data-duration="1.451"
+          data-track-index="0"
+          src="assets/s3.mp4"
+          playsinline
+          muted
+        ></video>
+      </div>
+      <div class="shot" id="w4" style="z-index: 4">
+        <video
+          id="v4"
+          class="clip"
+          data-start="6.290"
+          data-duration="1.452"
+          data-track-index="0"
+          src="assets/s4.mp4"
+          playsinline
+          muted
+        ></video>
+      </div>
+      <div class="shot" id="w5" style="z-index: 5">
+        <video
+          id="v5"
+          class="clip"
+          data-start="7.742"
+          data-duration="0.968"
+          data-track-index="0"
+          src="assets/s5.mp4"
+          playsinline
+          muted
+        ></video>
+      </div>
+
+      <!-- TITLE: event and date on screen from frame 0 (rule: by second 2) -->
+      <div
+        id="t-open"
+        class="clip"
+        data-start="0"
+        data-duration="2.903"
+        data-track-index="1"
+        style="z-index: 20"
+      >
+        <div class="title" style="top: 330px; font-size: 150px">Silent<br />Disco</div>
+        <div class="title" style="top: 640px; font-size: 76px">Sat, Jan 23</div>
+      </div>
+      <div
+        id="t-ice"
+        class="clip"
+        data-start="6.290"
+        data-duration="1.452"
+        data-track-index="1"
+        style="z-index: 20"
+      >
+        <div id="ice-words" class="title" style="top: 360px; font-size: 150px">
+          Dance<br />on ice
+        </div>
+      </div>
+
+      <!-- INK: one svg layer for marks, HTML labels written on -->
+      <svg id="ink" class="layer" style="z-index: 30"></svg>
+      <div id="lbl-music" class="ink-label" style="left: 130px; top: 1110px; z-index: 31">
+        the music's in here
+      </div>
+      <div id="lbl-channels" class="ink-label" style="left: 150px; top: 410px; z-index: 31">
+        2 channels. you pick.
+      </div>
+
+      <!-- END CARD: ICP logo (winter two-tone blue), event, date, time, send line -->
+      <div
+        id="endcard"
+        class="clip"
+        data-start="8.710"
+        data-duration="2.903"
+        data-track-index="2"
+        style="z-index: 40"
+      >
+        <img id="endcard-logo" src="assets/icp-endcard.png" alt="Indian Creek Plaza" />
+        <div id="ec-title" class="title" data-layout-allow-safe-zone>Silent<br />Disco</div>
+        <div id="ec-date" class="title" data-layout-allow-safe-zone>Sat, Jan 23</div>
+        <div id="ec-time" class="title" data-layout-allow-safe-zone>5 to 9:30 PM</div>
+        <div id="ec-send" class="title" data-layout-allow-safe-zone>See you on the plaza!</div>
+      </div>
+      <svg id="ink-card" class="layer" style="z-index: 41"></svg>
+
+      <audio
+        id="music"
+        class="clip"
+        data-start="0"
+        data-duration="11.613"
+        data-track-index="3"
+        data-volume="1"
+        data-fade-out="0.2"
+        src="assets/temp.wav"
+      ></audio>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const B = 0.483871;
+      const tl = gsap.timeline({ paused: true });
+      const ink = Ink.create(document.getElementById("ink"), {
+        color: "#ffffff",
+        width: 9,
+        glow: "#7df9ff",
+      });
+      const card = Ink.create(document.getElementById("ink-card"), {
+        color: "#005f86",
+        width: 8,
+        seed: 40,
+      });
+
+      // Opener: the frame leans in under the whoosh; sparkles pop on the title, one per half beat.
+      tl.fromTo(
+        "#w1",
+        { scale: 1.0, transformOrigin: "50% 50%" },
+        { scale: 1.08, duration: 2.903, ease: "power1.in" },
+        0,
+      );
+      ink.sparkle(tl, { x: 905, y: 340, size: 46, at: 2 * B, until: 6 * B });
+      ink.sparkle(tl, { x: 170, y: 560, size: 34, at: 3 * B, until: 6 * B });
+      ink.sparkle(tl, { x: 860, y: 690, size: 28, at: 4 * B, until: 6 * B });
+
+      // SHOT 2, the drop: punch in, ink circles the headphones, arrow, label.
+      tl.fromTo(
+        "#w2",
+        { scale: 1.1, transformOrigin: "55% 45%" },
+        { scale: 1.0, duration: 0.22, ease: "expo.out" },
+        6 * B,
+      );
+      const s2 = { track: window.INK_TRACKS.s2, clipStart: 6 * B }; // headphones, tracked
+      ink.circle(tl, {
+        cx: 615,
+        cy: 865,
+        rx: 170,
+        ry: 140,
+        at: 6 * B + 0.08,
+        dur: 0.42,
+        until: 10 * B,
+        follow: s2,
+      });
+      ink.arrow(tl, {
+        x1: 300,
+        y1: 1095,
+        x2: 470,
+        y2: 990,
+        bend: -0.25,
+        at: 7 * B,
+        dur: 0.3,
+        until: 10 * B,
+        follow: s2,
+      });
+      ink.label(tl, document.getElementById("lbl-music"), {
+        at: 7 * B + 0.12,
+        dur: 0.5,
+        until: 10 * B,
+      });
+
+      // SHOT 3: DJ booth. Never a number of DJs; "2 channels" is the approved wording.
+      ink.label(tl, document.getElementById("lbl-channels"), {
+        at: 10 * B + 0.05,
+        dur: 0.45,
+        until: 13 * B,
+        rotate: 2,
+      });
+      const s3 = { track: window.INK_TRACKS.s3, clipStart: 10 * B }; // DJ, tracked
+      ink.arrow(tl, {
+        x1: 560,
+        y1: 580,
+        x2: 625,
+        y2: 840,
+        bend: 0.3,
+        at: 11 * B,
+        dur: 0.28,
+        until: 13 * B,
+        follow: s3,
+      });
+
+      // SHOT 4: big words, ink underline, sparkles.
+      tl.fromTo(
+        "#ice-words",
+        { scale: 1.15, opacity: 0 },
+        { scale: 1, opacity: 1, duration: 0.18, ease: "expo.out" },
+        13 * B,
+      );
+      ink.underline(tl, { x: 250, y: 660, w: 580, at: 13 * B + 0.12, dur: 0.32, until: 16 * B });
+      ink.sparkle(tl, { x: 880, y: 400, size: 40, at: 14 * B, until: 16 * B });
+      ink.sparkle(tl, { x: 200, y: 420, size: 30, at: 14.5 * B, until: 16 * B });
+
+      // END CARD: logo outro, words, ink circle on the date in brand blue.
+      tl.fromTo(
+        "#endcard-logo",
+        { scale: 0.94, opacity: 0 },
+        { scale: 1, opacity: 1, duration: 0.3, ease: "power3.out" },
+        18 * B,
+      );
+      tl.fromTo(
+        "#ec-title",
+        { y: 24, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.22, ease: "power3.out" },
+        18 * B + 0.12,
+      );
+      tl.fromTo(
+        ["#ec-date", "#ec-time"],
+        { y: 18, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.22, ease: "power3.out", stagger: 0.08 },
+        19 * B,
+      );
+      card.circle(tl, { cx: 540, cy: 940, rx: 285, ry: 62, at: 20 * B, dur: 0.45, start: -2.6 });
+      card.sparkle(tl, { x: 880, y: 870, size: 34, at: 21 * B });
+      tl.fromTo("#ec-send", { opacity: 0 }, { opacity: 1, duration: 0.2 }, 19.5 * B);
+      tl.to({}, { duration: 0.001 }, 11.611);
+
+      // One onUpdate drives both ink layers' boil.
+      ink.attach(tl, (t) => card.render(t));
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
