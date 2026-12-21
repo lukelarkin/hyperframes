@@ -1,0 +1,839 @@
+<!doctype html>
+<!--
+  DATE NIGHT SKATE · ICP · 15 s · 1080x1920 · 30 fps · FEEL hallmark
+  Story: a dating app. 2 date ideas get swiped left (another superhero movie, Netflix),
+  Indian Creek Plaza gets swiped right, it's a match, a 4-text thread confirms the date,
+  then the texts melt into the real couple on the ice. Hands, shaky legs, laughing, cocoa,
+  the kiss in the Winter Chalet, logo end card: "Pick a skate time."
+
+  Footage: 7 slots, fixed file names in assets/ (see SLOTS.md). Drop clips in with
+  scripts/fill-slots.sh, or replace the files by hand. Trim with data-media-start on each slot.
+  All times live in the T table in the script. All words live in the markup below.
+  Motion comes from the motion kit (springs, motion blur, masked type, 1 seam, the thread).
+-->
+<html lang="en" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="gsap.min.js"></script>
+    <script src="motion-kit.js"></script>
+    <link rel="stylesheet" href="motion-kit.css" />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #000;
+      }
+      #root {
+        position: relative;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #000;
+      }
+      .layer {
+        position: absolute;
+        inset: 0;
+        overflow: hidden;
+      }
+      /* later layers start hidden in CSS; the timeline shows each one in its window */
+      #match,
+      #chatBg,
+      #chatUi,
+      .shot,
+      #end {
+        visibility: hidden;
+        opacity: 0;
+      }
+      .fill {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 1080px;
+        height: 1920px;
+        object-fit: cover;
+      }
+
+      /* ---------- 1. the dating app (bright, Hallmark) ---------- */
+      #app {
+        z-index: 10;
+        background: linear-gradient(180deg, #fbf8f3 0%, #f1ebe2 100%);
+        font-family: "MK UI", sans-serif;
+      }
+      .bar {
+        position: absolute;
+        left: 130px;
+        right: 160px;
+        top: 300px;
+        height: 70px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .brand {
+        font-family: "Jost", sans-serif;
+        font-weight: 700;
+        font-size: 46px;
+        letter-spacing: 0.01em;
+        color: #005f86;
+      }
+      .pin {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 36px;
+        font-weight: 600;
+        color: #1f2a33;
+      }
+      .card {
+        position: absolute;
+        left: 90px;
+        top: 400px;
+        width: 900px;
+        height: 850px;
+        border-radius: 46px;
+        overflow: hidden;
+        background: #0d1226;
+        box-shadow:
+          0 30px 60px rgba(20, 30, 40, 0.22),
+          0 6px 14px rgba(20, 30, 40, 0.12);
+        will-change: transform;
+      }
+      .card svg,
+      .card video {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 900px;
+        height: 850px;
+        object-fit: cover;
+      }
+      .card .shade {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 430px;
+        background: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.72) 100%);
+      }
+      .card .who {
+        position: absolute;
+        left: 70px;
+        bottom: 46px;
+        width: 600px;
+        color: #fff;
+      }
+      .who .name {
+        font-size: 62px;
+        line-height: 68px;
+        font-weight: 600;
+        letter-spacing: -0.015em;
+      }
+      .who .name i {
+        font-style: normal;
+        font-weight: 400;
+        opacity: 0.92;
+      }
+      .who .bio {
+        margin-top: 12px;
+        font-size: 38px;
+        line-height: 48px;
+        font-weight: 500;
+        opacity: 0.95;
+      }
+      .stamp {
+        position: absolute;
+        top: 70px;
+        padding: 6px 26px 2px;
+        border: 9px solid;
+        border-radius: 18px;
+        font-family: "Jost", sans-serif;
+        font-weight: 700;
+        font-size: 104px;
+        letter-spacing: 0.04em;
+        opacity: 0;
+      }
+      .stamp.nope {
+        right: 56px;
+        color: #be531c;
+        border-color: #be531c;
+        transform: rotate(14deg);
+      }
+      .stamp.like {
+        left: 56px;
+        color: #2e9e5b;
+        border-color: #2e9e5b;
+        transform: rotate(-14deg);
+      }
+      .btn {
+        position: absolute;
+        top: 1296px;
+        width: 136px;
+        height: 136px;
+        border-radius: 50%;
+        background: #fff;
+        box-shadow: 0 10px 24px rgba(20, 30, 40, 0.16);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        will-change: transform;
+      }
+      #btnNo {
+        left: 352px;
+      }
+      #btnYes {
+        left: 592px;
+      }
+
+      /* ---------- 2. the match screen ---------- */
+      #match {
+        z-index: 20;
+      }
+      #matchBg {
+        filter: blur(30px) brightness(0.55) saturate(1.2);
+        transform: scale(1.15);
+      }
+      #matchTitle {
+        top: 470px;
+      }
+      #matchTitle .l1 {
+        font-size: 96px;
+        line-height: 1.02;
+      }
+      #matchTitle .l2 {
+        font-size: 176px;
+        line-height: 0.98;
+      }
+      .ava {
+        position: absolute;
+        top: 860px;
+        width: 270px;
+        height: 270px;
+        border-radius: 50%;
+        border: 10px solid #fff;
+        overflow: hidden;
+        box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+        will-change: transform;
+      }
+      #avaYou {
+        left: 290px;
+        background: linear-gradient(160deg, #6fb7d6 0%, #005f86 100%);
+      }
+      #avaIcp {
+        left: 520px;
+        background: #fff;
+      }
+      #avaIcp img {
+        position: absolute;
+        left: 18px;
+        top: 74px;
+        width: 214px;
+      }
+      #matchSub {
+        position: absolute;
+        left: 120px;
+        width: 840px;
+        top: 1176px;
+        text-align: center;
+        font-family: "MK UI", sans-serif;
+        font-size: 40px;
+        line-height: 52px;
+        font-weight: 500;
+        color: #fff;
+        text-shadow: 0 0 12px rgba(0, 0, 0, 0.6);
+      }
+
+      /* ---------- 3. the thread, over slot 2 out of focus ---------- */
+      #chatBg {
+        z-index: 30;
+      }
+      #chatUi {
+        z-index: 40;
+      }
+      .head {
+        position: absolute;
+        left: 0;
+        width: 1080px;
+        top: 300px;
+        text-align: center;
+        font-family: "MK UI", sans-serif;
+        color: #fff;
+        text-shadow: 0 0 12px rgba(0, 0, 0, 0.55);
+      }
+      .head .face {
+        width: 112px;
+        height: 112px;
+        margin: 0 auto 12px;
+        border-radius: 50%;
+        background: #fff;
+        position: relative;
+        overflow: hidden;
+      }
+      .head .face img {
+        position: absolute;
+        left: 9px;
+        top: 32px;
+        width: 94px;
+      }
+      .head .nm {
+        font-size: 38px;
+        font-weight: 600;
+        letter-spacing: -0.01em;
+      }
+
+      /* ---------- 4. the couple ---------- */
+      .shot {
+        z-index: 50;
+      }
+      /* ---------- 5. end card: logo untouched on a solid ground, with clear space ---------- */
+      #end {
+        z-index: 60;
+        background: #e9ddcd;
+      }
+      #logo {
+        position: absolute;
+        left: 160px;
+        top: 470px;
+        width: 760px;
+        will-change: transform;
+      }
+      #endType {
+        top: 930px;
+      }
+      #endType .mk-line {
+        color: #005f86;
+      }
+      #endType .e1 {
+        font-size: 86px;
+        line-height: 1.04;
+        letter-spacing: 0.01em;
+      }
+      #endType .e2 {
+        font-size: 42px;
+        line-height: 1.3;
+        letter-spacing: 0.04em;
+        color: #0b88b8;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="15"
+      data-width="1080"
+      data-height="1920"
+      data-fps="30"
+    >
+      <!-- ================= 1. DATING APP ================= -->
+      <div class="layer" id="app" data-layout-allow-overflow>
+        <div class="bar">
+          <div class="brand">date night</div>
+          <div class="pin">
+            <svg width="30" height="40" viewBox="0 0 24 32">
+              <path
+                fill="#005f86"
+                d="M12 0C5.4 0 0 5.2 0 11.7 0 20.4 12 32 12 32s12-11.6 12-20.3C24 5.2 18.6 0 12 0zm0 16.4a4.8 4.8 0 1 1 0-9.6 4.8 4.8 0 0 1 0 9.6z"
+              />
+            </svg>
+            Caldwell, ID
+          </div>
+        </div>
+
+        <!-- CARD 3 (bottom of the stack): Indian Creek Plaza. Photo = SLOT 1 -->
+        <div class="card" id="card3">
+          <video
+            id="s1card"
+            class="clip"
+            data-start="1.5"
+            data-duration="2.1"
+            data-track-index="1"
+            data-media-start="0"
+            src="assets/slot-1-icp-profile.mp4"
+            muted
+            playsinline
+          ></video>
+          <div class="shade"></div>
+          <div class="who" data-layout-allow-overlap data-layout-allow-occlusion>
+            <div class="name">Indian Creek Plaza</div>
+            <div class="bio">Idaho's only ice ribbon · open daily through Feb 14</div>
+          </div>
+          <div class="stamp like" id="like3">LIKE</div>
+        </div>
+
+        <!-- CARD 2: Netflix (drawn, no logo) -->
+        <div class="card" id="card2" data-hf-motion-blur='{"samplesPerFrame": 12}'>
+          <svg viewBox="0 0 900 850" preserveAspectRatio="xMidYMid slice">
+            <defs>
+              <radialGradient id="tvGlow" cx="50%" cy="35%" r="65%">
+                <stop offset="0" stop-color="#3a5d9a" stop-opacity="0.7" />
+                <stop offset="1" stop-color="#0d1426" stop-opacity="0" />
+              </radialGradient>
+            </defs>
+            <rect width="900" height="850" fill="#0d1426" />
+            <rect width="900" height="850" fill="url(#tvGlow)" />
+            <rect
+              x="150"
+              y="110"
+              width="600"
+              height="350"
+              rx="14"
+              fill="#070a12"
+              stroke="#2c3757"
+              stroke-width="6"
+            />
+            <g opacity="0.92">
+              <rect x="178" y="146" width="544" height="14" rx="7" fill="#2a3352" />
+              <rect x="178" y="184" width="124" height="74" rx="8" fill="#6d4c8f" />
+              <rect x="318" y="184" width="124" height="74" rx="8" fill="#2f6f8f" />
+              <rect x="458" y="184" width="124" height="74" rx="8" fill="#8f6d3c" />
+              <rect x="598" y="184" width="124" height="74" rx="8" fill="#3c8f6a" />
+              <rect x="178" y="274" width="124" height="74" rx="8" fill="#3c5a8f" />
+              <rect
+                x="318"
+                y="274"
+                width="124"
+                height="74"
+                rx="8"
+                fill="#8f3c5a"
+                stroke="#fff"
+                stroke-width="5"
+              />
+              <rect x="458" y="274" width="124" height="74" rx="8" fill="#5a8f3c" />
+              <rect x="598" y="274" width="124" height="74" rx="8" fill="#7a3c8f" />
+              <rect x="178" y="364" width="124" height="74" rx="8" fill="#8f7a3c" />
+              <rect x="318" y="364" width="124" height="74" rx="8" fill="#3c8f8f" />
+              <rect x="458" y="364" width="124" height="74" rx="8" fill="#4c4c8f" />
+              <rect x="598" y="364" width="124" height="74" rx="8" fill="#8f4c3c" />
+            </g>
+            <ellipse cx="450" cy="640" rx="430" ry="120" fill="#3a5d9a" opacity="0.18" />
+            <path d="M40 620 Q40 560 110 560 H790 Q860 560 860 620 V850 H40 Z" fill="#1b2440" />
+            <path d="M90 600 Q90 575 120 575 H440 Q450 575 450 600 V700 H90 Z" fill="#232e52" />
+            <path d="M460 600 Q460 575 480 575 H780 Q810 575 810 600 V700 H460 Z" fill="#232e52" />
+            <path d="M260 640 Q420 600 640 660 L700 850 H200 Z" fill="#2f3d6b" opacity="0.9" />
+          </svg>
+          <div class="shade"></div>
+          <div class="who" data-layout-allow-overlap data-layout-allow-occlusion>
+            <div class="name">Netflix, <i>again</i></div>
+            <div class="bio">(asleep by episode 2)</div>
+          </div>
+          <div class="stamp nope" id="nope2">NOPE</div>
+        </div>
+
+        <!-- CARD 1 (top of the stack at frame 0): another superhero movie (drawn, no theater named) -->
+        <div class="card" id="card1" data-hf-motion-blur='{"samplesPerFrame": 12}'>
+          <svg viewBox="0 0 900 850" preserveAspectRatio="xMidYMid slice">
+            <defs>
+              <linearGradient id="scr" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#cfe9ff" />
+                <stop offset="1" stop-color="#7fb8ea" />
+              </linearGradient>
+              <radialGradient id="beam" cx="50%" cy="30%" r="70%">
+                <stop offset="0" stop-color="#9fd0ff" stop-opacity="0.45" />
+                <stop offset="1" stop-color="#0b1020" stop-opacity="0" />
+              </radialGradient>
+            </defs>
+            <rect width="900" height="850" fill="#0b1020" />
+            <rect width="900" height="850" fill="url(#beam)" />
+            <polygon points="100,70 800,70 770,430 130,430" fill="url(#scr)" />
+            <g fill="#1c2b4f">
+              <circle cx="505" cy="190" r="26" />
+              <path d="M330 300 L480 205 L500 228 L455 265 L610 330 L470 292 L400 350 Z" />
+              <path
+                d="M300 250 L250 255 M310 280 L230 292 M320 312 L260 330"
+                stroke="#1c2b4f"
+                stroke-width="8"
+                stroke-linecap="round"
+              />
+            </g>
+            <g fill="#04060c">
+              <circle cx="150" cy="560" r="40" />
+              <circle cx="300" cy="555" r="42" />
+              <circle cx="455" cy="562" r="39" />
+              <circle cx="610" cy="556" r="41" />
+              <circle cx="760" cy="560" r="40" />
+              <rect x="40" y="590" width="820" height="90" rx="30" />
+              <circle cx="220" cy="700" r="42" />
+              <circle cx="380" cy="696" r="40" />
+              <circle cx="535" cy="702" r="41" />
+              <circle cx="690" cy="698" r="42" />
+              <rect x="0" y="735" width="900" height="115" rx="30" />
+            </g>
+          </svg>
+          <div class="shade"></div>
+          <div class="who" data-layout-allow-overlap data-layout-allow-occlusion>
+            <div class="name">Another superhero movie</div>
+            <div class="bio">(don't talk the entire time)</div>
+          </div>
+          <div class="stamp nope" id="nope1">NOPE</div>
+        </div>
+
+        <div class="btn" id="btnNo">
+          <svg width="58" height="58" viewBox="0 0 24 24">
+            <path
+              d="M5 5 19 19M19 5 5 19"
+              stroke="#be531c"
+              stroke-width="3.4"
+              stroke-linecap="round"
+            />
+          </svg>
+        </div>
+        <div class="btn" id="btnYes">
+          <svg width="64" height="58" viewBox="0 0 24 22">
+            <path
+              fill="#2e9e5b"
+              d="M12 21.4 10.6 20C5.4 15.4 2 12.3 2 8.5 2 5.4 4.4 3 7.5 3c1.7 0 3.4.8 4.5 2.1C13.1 3.8 14.8 3 16.5 3 19.6 3 22 5.4 22 8.5c0 3.8-3.4 6.9-8.6 11.5L12 21.4z"
+            />
+          </svg>
+        </div>
+      </div>
+
+      <!-- ================= 2. IT'S A MATCH (bg = SLOT 1 continued) ================= -->
+      <div class="layer" id="match" data-layout-allow-overflow>
+        <div class="layer" id="matchBg">
+          <video
+            id="s1match"
+            class="fill clip"
+            data-start="3.6"
+            data-duration="0.9"
+            data-track-index="0"
+            data-media-start="2.1"
+            src="assets/slot-1-icp-profile.mp4"
+            muted
+            playsinline
+          ></video>
+        </div>
+        <div class="mk-type mk-glow-warm" id="matchTitle">
+          <span class="mk-mask"
+            ><span class="mk-line l1" id="m1" data-hf-motion-blur='{"samplesPerFrame": 24}'
+              >IT'S A</span
+            ></span
+          >
+          <span class="mk-mask"
+            ><span class="mk-line l2" id="m2" data-hf-motion-blur='{"samplesPerFrame": 24}'
+              >MATCH</span
+            ></span
+          >
+        </div>
+        <div class="ava" id="avaYou">
+          <svg width="250" height="250" viewBox="0 0 100 100">
+            <circle cx="50" cy="40" r="17" fill="#fff" opacity="0.92" />
+            <path d="M18 96c2-20 15-31 32-31s30 11 32 31z" fill="#fff" opacity="0.92" />
+          </svg>
+        </div>
+        <div class="ava" id="avaIcp">
+          <img src="assets/icp-logo-two-tone-blue.png" alt="Indian Creek Plaza" />
+        </div>
+      </div>
+
+      <!-- ================= 3. THE THREAD (bg = SLOT 2, out of focus, then the focus pull) ================= -->
+      <div class="layer" id="chatBg" data-layout-allow-overflow>
+        <video
+          id="s2"
+          class="fill clip"
+          data-start="4.5"
+          data-duration="3.9"
+          data-track-index="0"
+          data-media-start="0"
+          src="assets/slot-2-holding-hands.mp4"
+          playsinline
+          data-has-audio="true"
+          data-volume="1"
+        ></video>
+      </div>
+      <div class="layer" id="chatUi" data-layout-allow-overflow>
+        <div class="head" id="chatHead">
+          <div class="face"><img src="assets/icp-logo-two-tone-blue.png" alt="" /></div>
+          <div class="nm">Indian Creek Plaza</div>
+        </div>
+        <div class="mk-chat" id="chat"></div>
+      </div>
+
+      <!-- ================= 4. THE COUPLE: hard cuts on the beat ================= -->
+      <div class="layer shot" id="sh3">
+        <video
+          id="s3"
+          class="fill clip"
+          data-start="8.4"
+          data-duration="0.6"
+          data-track-index="0"
+          data-media-start="0"
+          src="assets/slot-3-shaky-legs.mp4"
+          playsinline
+          data-has-audio="true"
+          data-volume="1"
+        ></video>
+      </div>
+      <div class="layer shot" id="sh4">
+        <video
+          id="s4"
+          class="fill clip"
+          data-start="9"
+          data-duration="0.6"
+          data-track-index="0"
+          data-media-start="0"
+          src="assets/slot-4-laughing.mp4"
+          playsinline
+          data-has-audio="true"
+          data-volume="1"
+        ></video>
+      </div>
+      <div class="layer shot" id="sh5">
+        <video
+          id="s5"
+          class="fill clip"
+          data-start="9.6"
+          data-duration="0.6"
+          data-track-index="0"
+          data-media-start="0"
+          src="assets/slot-5-cocoa.mp4"
+          playsinline
+          data-has-audio="true"
+          data-volume="1"
+        ></video>
+      </div>
+      <div class="layer shot" id="sh6">
+        <video
+          id="s6"
+          class="fill clip"
+          data-start="10.2"
+          data-duration="1.2"
+          data-track-index="0"
+          data-media-start="0"
+          src="assets/slot-6-hands-hero.mp4"
+          playsinline
+          data-has-audio="true"
+          data-volume="1"
+        ></video>
+      </div>
+      <div class="layer shot" id="sh7">
+        <video
+          id="s7"
+          class="fill clip"
+          data-start="11.4"
+          data-duration="1.2"
+          data-track-index="0"
+          data-media-start="0"
+          src="assets/slot-7-chalet-kiss.mp4"
+          playsinline
+          data-has-audio="true"
+          data-volume="1"
+        ></video>
+      </div>
+
+      <!-- ================= 5. END CARD ================= -->
+      <div class="layer" id="end" data-layout-allow-overflow>
+        <img
+          id="logo"
+          src="assets/icp-logo-two-tone-blue.png"
+          alt="Indian Creek Plaza, Caldwell, Idaho"
+          data-hf-motion-blur='{"samplesPerFrame": 16}'
+        />
+        <div class="mk-type" id="endType">
+          <span class="mk-mask"
+            ><span class="mk-line e1" id="e1" data-hf-motion-blur='{"samplesPerFrame": 24}'
+              >PICK A SKATE TIME.</span
+            ></span
+          >
+          <span class="mk-mask"
+            ><span class="mk-line e2" id="e2" data-hf-motion-blur='{"samplesPerFrame": 24}'
+              >OPEN DAILY THROUGH FEB 14</span
+            ></span
+          >
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const FEEL = "hallmark"; // ICP default: "slow down and enjoy"
+      // Every time in the reel, in seconds. The couple cuts sit on a 100 BPM grid (0.6 s a beat). The seam sits half a beat early on purpose: it is a 0.75 s focus pull, not a cut.
+      // If you move a cut here, move the same slot's data-start / data-duration in the markup.
+      const T = {
+        out1: 1.5, // superhero card gone
+        out2: 2.4, // Netflix card gone, ICP card on top (event + place readable)
+        out3: 3.6, // ICP swiped right
+        match: 3.6, // "IT'S A MATCH"
+        chat: 4.5, // the thread
+        msgs: [5.05, 5.5, 5.95, 6.3],
+        heart: 6.75,
+        seam: 7.5, // texts melt into SLOT 2, the 1 seam
+        legs: 8.4,
+        laugh: 9.0,
+        cocoa: 9.6,
+        hands: 10.2,
+        kiss: 11.4,
+        end: 12.6, // logo end card
+        total: 15,
+      };
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      const E = MK.ease;
+
+      // layer windows
+      tl.set("#app", { autoAlpha: 1 }, 0);
+      tl.set("#app", { autoAlpha: 0 }, T.out3 + 0.05);
+      tl.to("#match", { autoAlpha: 1, duration: 0.18, ease: "power1.out" }, T.match - 0.08);
+      tl.set("#match", { autoAlpha: 0 }, T.chat);
+      tl.set(["#chatBg", "#chatUi"], { autoAlpha: 1 }, T.chat);
+      tl.set("#chatUi", { autoAlpha: 0 }, T.seam + 0.32);
+      [
+        ["#sh3", T.legs],
+        ["#sh4", T.laugh],
+        ["#sh5", T.cocoa],
+        ["#sh6", T.hands],
+        ["#sh7", T.kiss],
+      ].forEach(function (s) {
+        tl.set(s[0], { autoAlpha: 1 }, s[1]);
+        tl.fromTo(
+          s[0],
+          { scale: 1 },
+          { scale: 1.045, duration: 1.3, ease: "none", immediateRender: false },
+          s[1],
+        ); // slow push, never a dead hold
+      });
+      tl.set("#end", { autoAlpha: 1 }, T.end);
+
+      // ---------- 1. swipes ----------
+      // stack: the card under the top one waits a little smaller, then settles up when the top leaves
+      tl.set("#card1", { x: 0, rotation: 0, transformOrigin: "50% 120%" }, 0);
+      tl.set(["#card2", "#card3"], { scale: 0.94, y: 26, transformOrigin: "50% 120%" }, 0);
+      // card 1 is already being dragged at frame 0 (the hook moves)
+      tl.fromTo(
+        "#card1",
+        { x: 30, rotation: 1 },
+        { x: -46, rotation: -3, duration: T.out1 - 0.3, ease: "sine.inOut", immediateRender: true },
+        0,
+      );
+      tl.to("#nope1", { opacity: 1, duration: 0.14 }, T.out1 - 0.62);
+      tl.to("#btnNo", { scale: 1.16, duration: 0.14, ease: "power2.out" }, T.out1 - 0.36);
+      tl.to("#btnNo", { scale: 1, duration: 0.3, ease: E.gentle }, T.out1 - 0.22);
+      tl.to("#card1", { x: -1250, rotation: -24, duration: 0.3, ease: "power2.in" }, T.out1 - 0.3);
+      tl.to("#card2", { scale: 1, y: 0, duration: 0.5, ease: E.gentle }, T.out1 - 0.12);
+      tl.fromTo(
+        "#card2",
+        { x: 0, rotation: 0 },
+        {
+          x: -40,
+          rotation: -2.5,
+          duration: T.out2 - T.out1 - 0.3,
+          ease: "sine.inOut",
+          immediateRender: false,
+        },
+        T.out1,
+      );
+      tl.to("#nope2", { opacity: 1, duration: 0.14 }, T.out2 - 0.6);
+      tl.to("#btnNo", { scale: 1.16, duration: 0.14, ease: "power2.out" }, T.out2 - 0.34);
+      tl.to("#btnNo", { scale: 1, duration: 0.3, ease: E.gentle }, T.out2 - 0.2);
+      tl.to("#card2", { x: -1250, rotation: -24, duration: 0.3, ease: "power2.in" }, T.out2 - 0.3);
+      tl.to("#card3", { scale: 1, y: 0, duration: 0.5, ease: E.gentle }, T.out2 - 0.12);
+      tl.to(
+        "#card3",
+        { x: 36, rotation: 2.4, duration: T.out3 - T.out2 - 0.5, ease: "sine.inOut" },
+        T.out2 + 0.2,
+      );
+      tl.to("#like3", { opacity: 1, duration: 0.14 }, T.out3 - 0.62);
+      tl.to("#btnYes", { scale: 1.18, duration: 0.14, ease: "power2.out" }, T.out3 - 0.38);
+      tl.to("#btnYes", { scale: 1, duration: 0.3, ease: E.gentle }, T.out3 - 0.24);
+      tl.to("#card3", { x: 1250, rotation: 22, duration: 0.3, ease: "power2.in" }, T.out3 - 0.3);
+
+      // ---------- 2. match ----------
+      MK.maskType(tl, ["#m1", "#m2"], {
+        at: T.match + 0.06,
+        feel: FEEL,
+        holdUntil: T.chat,
+        box: "#matchTitle",
+        exit: false,
+      });
+      tl.fromTo(
+        "#avaYou",
+        { x: -420, rotation: -12 },
+        { x: 0, rotation: -6, duration: 0.6, ease: E.pop, immediateRender: true },
+        T.match + 0.2,
+      );
+      tl.fromTo(
+        "#avaIcp",
+        { x: 420, rotation: 12 },
+        { x: 0, rotation: 6, duration: 0.6, ease: E.pop, immediateRender: true },
+        T.match + 0.26,
+      );
+
+      // ---------- 3. the thread ----------
+      tl.set(
+        "#chatBg",
+        {
+          scale: 1.14,
+          filter: "blur(26px) brightness(0.62) saturate(1.15)",
+          transformOrigin: "50% 45%",
+        },
+        0,
+      );
+      tl.fromTo(
+        "#chatHead",
+        { autoAlpha: 0, y: -12 },
+        { autoAlpha: 1, y: 0, duration: 0.3, ease: E.gentle, immediateRender: true },
+        T.chat + 0.02,
+      );
+      const thread = MK.chat(tl, document.getElementById("chat"), {
+        anchor: 1150,
+        margin: 130,
+        stamp: "Today 6:42 PM",
+        messages: [
+          { side: "recv", text: "so... skate date?", at: T.msgs[0], dots: 0.53 },
+          { side: "sent", text: "I literally can't skate", at: T.msgs[1] },
+          { side: "recv", text: "perfect. hold my hand", at: T.msgs[2] },
+          { side: "sent", text: "ok. it's a date", at: T.msgs[3] },
+        ],
+        tapback: { at: T.heart, on: 3 },
+      });
+      // hang the heart off the bubble's corner, iOS style, so it never covers the first letters
+      tl.set("#chat .mk-tap", { x: thread[3].x - 96 }, 0);
+
+      // ---------- the 1 seam: the texts lift and blur away, SLOT 2 pulls into focus full screen ----------
+      tl.to(
+        "#chatUi",
+        {
+          scale: 1.07,
+          filter: "blur(14px)",
+          opacity: 0,
+          duration: 0.3,
+          ease: "power3.in",
+          transformOrigin: "50% 60%",
+        },
+        T.seam,
+      );
+      tl.to(
+        "#chatBg",
+        { scale: 1, filter: "blur(0px) brightness(1) saturate(1)", duration: 0.75, ease: E.gentle },
+        T.seam,
+      );
+
+      // ---------- 5. end card ----------
+      tl.fromTo(
+        "#logo",
+        { autoAlpha: 0, scale: 0.94, y: 18 },
+        { autoAlpha: 1, scale: 1, y: 0, duration: 0.9, ease: E.gentle, immediateRender: true },
+        T.end,
+      );
+      MK.maskType(tl, ["#e1", "#e2"], {
+        at: T.end + 0.12,
+        feel: FEEL,
+        holdUntil: T.total,
+        box: "#endType",
+        exit: false,
+      });
+
+      tl.to({}, { duration: 0.001 }, T.total - 0.001);
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+    <script src="motion-blur.js"></script>
+  </body>
+</html>
