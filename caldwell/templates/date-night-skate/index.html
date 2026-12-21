@@ -429,7 +429,7 @@
         </div>
 
         <!-- CARD 1 (top of the stack at frame 0): another superhero movie (drawn, no theater named) -->
-        <div class="card" id="card1" data-hf-motion-blur='{"samplesPerFrame": 12}'>
+        <div class="card" id="card1">
           <svg viewBox="0 0 900 850" preserveAspectRatio="xMidYMid slice">
             <defs>
               <linearGradient id="scr" x1="0" y1="0" x2="0" y2="1">
@@ -468,6 +468,18 @@
               <rect x="0" y="735" width="900" height="115" rx="30" />
             </g>
           </svg>
+          <!-- Optional title clip over the drawn art (SLOT 0, 1.5 s, muted). Delete the file to fall back to the drawing. -->
+          <video
+            id="s0card"
+            class="clip"
+            data-start="0"
+            data-duration="1.5"
+            data-track-index="2"
+            data-media-start="0"
+            src="assets/card1-superhero.mp4"
+            muted
+            playsinline
+          ></video>
           <div class="shade"></div>
           <div class="who" data-layout-allow-overlap data-layout-allow-occlusion>
             <div class="name">Another superhero movie</div>
