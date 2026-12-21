@@ -32,7 +32,7 @@ This repository is public. Keep credentials, tokens, private contact details and
 ```
 briefs/      1 Reel Brief per reel
 facts/       verified facts, each with source and date checked
-templates/   reusable compositions (1 of 6 built: happening-now)
+templates/   reusable compositions (built: happening-now, motion-kit)
 reels/       1 folder per reel, copied from a template
 log/         reel-log.csv, 3 numbers per reel
 samples/     frame sheets from test renders
@@ -45,5 +45,7 @@ scripts/     helpers (test clips)
 2. Put the selects in that folder's `assets/`. Re-encode phone clips first: `ffmpeg -i in.mov -vf "scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920" -r 30 -g 30 -c:v libx264 -crf 18 -c:a aac out.mp4`.
 3. Write `variables.json` from the brief and `facts/`.
 4. `npx hyperframes@0.10.2 check`, then `npx hyperframes@0.10.2 snapshot --review`, then `npx hyperframes@0.10.2 render --variables-file variables.json --output renders/<slug>-v1.mp4`.
+
+Every reel's motion (springs, motion blur, masked type, the 1 seam, chat threads) comes from `templates/motion-kit/`. Read its README before animating anything.
 
 HyperFrames rules for writing compositions are in each template's own `CLAUDE.md`. CLI telemetry is switched off in this workspace (`npx hyperframes telemetry disable`); keep it off.
