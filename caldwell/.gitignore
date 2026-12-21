@@ -1,0 +1,14 @@
+node_modules/
+.hyperframes/
+renders/
+# Video files stay out of git. Selects live in each reel's assets/ folder on disk only.
+assets/
+*.mp4
+*.mov
+*.m4v
+*.wav
+.DS_Store
+
+# The root .gitignore ignores compositions/ folders. Ours are source, so keep them.
+!compositions/
+!compositions/**

@@ -1,0 +1,257 @@
+<!doctype html>
+<!--
+  HAPPENING NOW · template 1 · 12 s cut · 1080x1920 · 30 fps
+  Shape: caps hook at frame 0 → 5 accelerating cuts → fact card → send line on shot 1 again.
+  Sound: each clip keeps its own natural sound. Zero music. Zero voice.
+  To make a reel: copy this folder to reels/<date>-<slug>/, put selects in assets/,
+  then set the variables below (or pass --variables variables.json). Facts come from facts/ only.
+-->
+<html
+  lang="en"
+  data-resolution="portrait"
+  data-composition-variables='[
+    {"id":"hook","type":"string","label":"Hook (caps, 2 lines, up to 10 letters a line)","default":"HAPPENING NOW.","maxLength":22},
+    {"id":"deadline","type":"string","label":"Deadline chip (up to 4 words)","default":"DEADLINE GOES HERE","maxLength":20},
+    {"id":"tag_name","type":"string","label":"Name tag: business or person","default":"BUSINESS NAME","maxLength":16},
+    {"id":"tag_item","type":"string","label":"Name tag: what is in the shot","default":"What they are holding","maxLength":28},
+    {"id":"fact1","type":"string","label":"Fact 1: when","default":"DAY · START TO END","maxLength":23},
+    {"id":"fact2","type":"string","label":"Fact 2: where","default":"STREET ADDRESS","maxLength":23},
+    {"id":"fact3","type":"string","label":"Fact 3: cost","default":"COST LINE","maxLength":23},
+    {"id":"fact4","type":"string","label":"Fact 4: parking","default":"PARKING LINE","maxLength":23},
+    {"id":"send","type":"string","label":"Send line","default":"SEND THIS TO WHO YOU&apos;RE BRINGING.","maxLength":40},
+    {"id":"signoff","type":"string","label":"Sign-off","default":"BRAND SIGN-OFF","maxLength":22},
+    {"id":"accent","type":"color","label":"Accent colour","default":"#ffc83d"},
+    {"id":"outline","type":"color","label":"Outline colour","default":"#0b1d3a"},
+    {"id":"clip1","type":"string","label":"Shot 1 (2.2 s, also the last shot)","default":"assets/test-clips/01-test.mp4"},
+    {"id":"clip2","type":"string","label":"Shot 2 (1.6 s)","default":"assets/test-clips/02-test.mp4"},
+    {"id":"clip3","type":"string","label":"Shot 3 (1.2 s, the spend moment)","default":"assets/test-clips/03-test.mp4"},
+    {"id":"clip4","type":"string","label":"Shot 4 (0.8 s)","default":"assets/test-clips/04-test.mp4"},
+    {"id":"clip5","type":"string","label":"Shot 5 (0.6 s)","default":"assets/test-clips/05-test.mp4"},
+    {"id":"clip6","type":"string","label":"Shot 6 (3.3 s, behind the fact card)","default":"assets/test-clips/06-test.mp4"}
+  ]'
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #05101f;
+      }
+      #root {
+        position: relative;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+      }
+      .shot {
+        position: absolute;
+        inset: 0;
+        overflow: hidden;
+      }
+      .shot video {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 1080px;
+        height: 1920px;
+        object-fit: cover;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="12"
+      data-width="1080"
+      data-height="1920"
+    >
+      <!-- FOOTAGE: 5 accelerating cuts, then the fact-card plate, then shot 1 again -->
+      <div class="shot" id="shot1" style="z-index: 1" data-layout-allow-overflow>
+        <video
+          id="v1"
+          class="clip"
+          data-start="0"
+          data-duration="2.2"
+          data-track-index="0"
+          src="assets/test-clips/01-test.mp4"
+          data-var-src="clip1"
+          playsinline
+          data-has-audio="true"
+          data-fade-out="0.04"
+        ></video>
+      </div>
+      <div class="shot" id="shot2" style="z-index: 2" data-layout-allow-overflow>
+        <video
+          id="v2"
+          class="clip"
+          data-start="2.2"
+          data-duration="1.6"
+          data-track-index="0"
+          src="assets/test-clips/02-test.mp4"
+          data-var-src="clip2"
+          playsinline
+          data-has-audio="true"
+          data-fade-in="0.04"
+          data-fade-out="0.04"
+        ></video>
+      </div>
+      <div class="shot" id="shot3" style="z-index: 3" data-layout-allow-overflow>
+        <video
+          id="v3"
+          class="clip"
+          data-start="3.8"
+          data-duration="1.2"
+          data-track-index="0"
+          src="assets/test-clips/03-test.mp4"
+          data-var-src="clip3"
+          playsinline
+          data-has-audio="true"
+          data-fade-in="0.04"
+          data-fade-out="0.04"
+        ></video>
+      </div>
+      <div class="shot" id="shot4" style="z-index: 4" data-layout-allow-overflow>
+        <video
+          id="v4"
+          class="clip"
+          data-start="5"
+          data-duration="0.8"
+          data-track-index="0"
+          src="assets/test-clips/04-test.mp4"
+          data-var-src="clip4"
+          playsinline
+          data-has-audio="true"
+          data-fade-in="0.04"
+          data-fade-out="0.04"
+        ></video>
+      </div>
+      <div class="shot" id="shot5" style="z-index: 5" data-layout-allow-overflow>
+        <video
+          id="v5"
+          class="clip"
+          data-start="5.8"
+          data-duration="0.6"
+          data-track-index="0"
+          src="assets/test-clips/05-test.mp4"
+          data-var-src="clip5"
+          playsinline
+          data-has-audio="true"
+          data-fade-in="0.04"
+          data-fade-out="0.04"
+        ></video>
+      </div>
+      <div class="shot" id="shot6" style="z-index: 6" data-layout-allow-overflow>
+        <video
+          id="v6"
+          class="clip"
+          data-start="6.4"
+          data-duration="3.3"
+          data-track-index="0"
+          src="assets/test-clips/06-test.mp4"
+          data-var-src="clip6"
+          playsinline
+          data-has-audio="true"
+          data-fade-in="0.04"
+          data-fade-out="0.04"
+        ></video>
+      </div>
+      <div class="shot" id="shot7" style="z-index: 7" data-layout-allow-overflow>
+        <video
+          id="v7"
+          class="clip"
+          data-start="9.7"
+          data-duration="2.3"
+          data-track-index="0"
+          src="assets/test-clips/01-test.mp4"
+          data-var-src="clip1"
+          playsinline
+          data-has-audio="true"
+          data-fade-in="0.04"
+          data-fade-out="0.25"
+        ></video>
+      </div>
+
+      <!-- TYPE: 4 parts, each its own file in compositions/ -->
+      <div
+        id="hook"
+        data-composition-id="hook"
+        data-composition-src="compositions/hook.html"
+        data-start="0"
+        data-duration="2.6"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+        style="z-index: 20"
+      ></div>
+      <div
+        id="nametag"
+        data-composition-id="nametag"
+        data-composition-src="compositions/nametag.html"
+        data-start="3.8"
+        data-duration="2"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+        style="z-index: 21"
+      ></div>
+      <div
+        id="factcard"
+        data-composition-id="factcard"
+        data-composition-src="compositions/factcard.html"
+        data-start="6.4"
+        data-duration="3.3"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+        style="z-index: 22"
+      ></div>
+      <div
+        id="sendline"
+        data-composition-id="sendline"
+        data-composition-src="compositions/sendline.html"
+        data-start="9.7"
+        data-duration="2.3"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+        style="z-index: 23"
+      ></div>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+
+      // Punch-ins live on the untimed wrappers, never on the <video>.
+      // Shot 1: one snap punch-in at the halfway mark. Shots 2 to 5: each cut lands on a new framing.
+      tl.set("#shot1", { scale: 1, transformOrigin: "50% 42%" }, 0);
+      tl.to("#shot1", { scale: 1.14, duration: 0.14, ease: "expo.out" }, 1.1);
+      tl.set("#shot2", { scale: 1.1, transformOrigin: "50% 45%" }, 0);
+      tl.set("#shot3", { scale: 1, transformOrigin: "50% 50%" }, 0);
+      tl.to("#shot3", { scale: 1.12, duration: 0.12, ease: "expo.out" }, 4.4);
+      tl.set("#shot4", { scale: 1.16, transformOrigin: "50% 40%" }, 0);
+      tl.set("#shot5", { scale: 1.02, transformOrigin: "50% 50%" }, 0);
+      tl.set("#shot6", { scale: 1.06, transformOrigin: "50% 50%" }, 0);
+      tl.set("#shot7", { scale: 1, transformOrigin: "50% 42%" }, 0);
+      tl.to({}, { duration: 0.001 }, 11.999);
+
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

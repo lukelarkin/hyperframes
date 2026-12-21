@@ -1,0 +1,85 @@
+<!-- SEND LINE: the last shot is shot 1 again. The line lands, then holds dead still to the last frame. -->
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+    }
+    #sendline-scrim {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(
+        ellipse 74% 32% at 50% 30%,
+        rgba(3, 8, 20, 0.58) 0%,
+        rgba(3, 8, 20, 0) 100%
+      );
+    }
+    #sendline-block {
+      position: absolute;
+      left: 140px;
+      top: 316px;
+      width: 728px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 30px;
+    }
+    #sendline-text {
+      font-family: "League Gothic", sans-serif;
+      font-size: 158px;
+      line-height: 0.92;
+      letter-spacing: 0.005em;
+      text-transform: uppercase;
+      text-align: center;
+      text-wrap: balance;
+      color: #fff;
+      -webkit-text-stroke: 8px var(--outline, #0b1d3a);
+      paint-order: stroke fill;
+      text-shadow: 0 10px 34px rgba(0, 0, 0, 0.45);
+    }
+    #sendline-signoff {
+      font-family: "Inter", sans-serif;
+      font-weight: 900;
+      font-size: 30px;
+      letter-spacing: 0.14em;
+      white-space: nowrap;
+      text-transform: uppercase;
+      color: #fff;
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.7);
+    }
+  </style>
+  <div id="root" data-composition-id="sendline" data-width="1080" data-height="1920">
+    <div id="sendline-scrim"></div>
+    <div id="sendline-clip" class="clip" data-start="0" data-duration="2.3" data-track-index="0">
+      <div id="sendline-block">
+        <div id="sendline-text" data-var-text="send">SEND THIS TO WHO YOU'RE BRINGING.</div>
+        <div id="sendline-signoff" data-var-text="signoff">BRAND SIGN-OFF</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo(
+        "#sendline-scrim",
+        { opacity: 0 },
+        { opacity: 1, duration: 0.2, ease: "power2.out" },
+        0,
+      );
+      tl.fromTo(
+        "#sendline-text",
+        { opacity: 0, filter: "blur(8px)" },
+        { opacity: 1, filter: "blur(0px)", duration: 0.17, ease: "power4.out" },
+        0.03,
+      );
+      tl.fromTo(
+        "#sendline-signoff",
+        { opacity: 0 },
+        { opacity: 1, duration: 0.15, ease: "power2.out" },
+        0.08,
+      );
+      window.__timelines["sendline"] = tl;
+    })();
+  </script>
+</template>

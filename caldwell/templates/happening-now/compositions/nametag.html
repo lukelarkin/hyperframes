@@ -1,0 +1,83 @@
+<!-- NAME TAG: names 1 business or 1 person over the spend moment. Lower left, inside the safe zone. -->
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+    }
+    #nametag-block {
+      position: absolute;
+      left: 120px;
+      top: 1010px;
+      width: 660px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    #nametag-name-wrap,
+    #nametag-item-wrap {
+      overflow: hidden;
+      border-radius: 10px;
+    }
+    #nametag-name {
+      padding: 14px 24px 12px;
+      background: var(--accent, #ffc83d);
+      color: var(--outline, #0b1d3a);
+      font-family: "Inter", sans-serif;
+      font-weight: 900;
+      font-size: 50px;
+      line-height: 1.05;
+      letter-spacing: 0.01em;
+      text-transform: uppercase;
+      border-radius: 10px;
+    }
+    #nametag-item {
+      padding: 12px 22px 12px;
+      background: rgba(5, 12, 28, 0.82);
+      color: #fff;
+      font-family: "Inter", sans-serif;
+      font-weight: 700;
+      font-size: 38px;
+      line-height: 1.1;
+      border-radius: 10px;
+    }
+  </style>
+  <div id="root" data-composition-id="nametag" data-width="1080" data-height="1920">
+    <div id="nametag-clip" class="clip" data-start="0" data-duration="2" data-track-index="0">
+      <div id="nametag-block">
+        <div id="nametag-name-wrap">
+          <div id="nametag-name" data-var-text="tag_name">BUSINESS NAME</div>
+        </div>
+        <div id="nametag-item-wrap">
+          <div id="nametag-item" data-var-text="tag_item">What they are holding</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo(
+        "#nametag-name",
+        { xPercent: -105 },
+        { xPercent: 0, duration: 0.3, ease: "power4.out" },
+        0.05,
+      );
+      tl.fromTo(
+        "#nametag-item",
+        { xPercent: -105 },
+        { xPercent: 0, duration: 0.3, ease: "power4.out" },
+        0.14,
+      );
+      tl.fromTo(
+        "#nametag-block",
+        { opacity: 1 },
+        { opacity: 0, duration: 0.14, ease: "power3.in", immediateRender: false },
+        1.84,
+      );
+      window.__timelines["nametag"] = tl;
+    })();
+  </script>
+</template>
