@@ -8,17 +8,17 @@ This folder lives in a fork of `heygen-com/hyperframes`. Everything else in the 
 
 ## What is here
 
-| Path               | Holds                                                |
-| ------------------ | ---------------------------------------------------- |
-| `CLAUDE.md`        | The 12 house rules. Read first                       |
-| `DESIGN.md`        | Fonts, colors, the verified safe band                |
-| `briefs/`          | 1 Reel Brief per reel                                |
-| `facts/`           | Verified facts, each with source and date checked    |
-| `templates/`       | Reusable compositions. Built: `happening-now` (12 s) |
-| `reels/`           | 1 folder per reel, copied from a template            |
-| `log/reel-log.csv` | 3 numbers per reel                                   |
-| `samples/`         | Frame sheets from test renders                       |
-| `scripts/`         | Helpers (placeholder test clips)                     |
+| Path               | Holds                                                                                            |
+| ------------------ | ------------------------------------------------------------------------------------------------ |
+| `CLAUDE.md`        | The 12 house rules. Read first                                                                   |
+| `DESIGN.md`        | Fonts, colors, the verified safe band                                                            |
+| `briefs/`          | 1 Reel Brief per reel                                                                            |
+| `facts/`           | Verified facts, each with source and date checked                                                |
+| `templates/`       | Reusable compositions. Built: `happening-now` (12 s), `motion-kit` (polish layer for every reel) |
+| `reels/`           | 1 folder per reel, copied from a template                                                        |
+| `log/reel-log.csv` | 3 numbers per reel                                                                               |
+| `samples/`         | Frame sheets from test renders                                                                   |
+| `scripts/`         | Helpers (placeholder test clips)                                                                 |
 
 Planned templates: the-reveal, saturday-is-handled, the-handoff, the-moment, this-week, each in 12 s and 18 s cuts.
 
