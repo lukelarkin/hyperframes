@@ -32,7 +32,7 @@ This repository is public. Keep credentials, tokens, private contact details and
 ```
 briefs/      1 Reel Brief per reel
 facts/       verified facts, each with source and date checked
-templates/   reusable compositions (built: happening-now, motion-kit)
+templates/   reusable compositions (built: happening-now, motion-kit, date-night-skate)
 reels/       1 folder per reel, copied from a template
 log/         reel-log.csv, 3 numbers per reel
 samples/     frame sheets from test renders
