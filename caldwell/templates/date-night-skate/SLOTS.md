@@ -4,7 +4,7 @@
 
 | Slot | File name in `assets/`     | On screen      | What to shoot                                                                                                                       | Shoot at least |
 | ---- | -------------------------- | -------------- | ----------------------------------------------------------------------------------------------------------------------------------- | -------------- |
-| 1    | `slot-1-icp-profile.mp4`   | 1.5 to 4.5 s   | The plaza at night: ribbon, string lights, skaters. It is the plaza's "profile photo", then the match screen behind "IT'S A MATCH". | 4 s            |
+| 1    | `slot-1-icp-profile.mp4`   | 1.5 to 4.5 s   | The plaza at night: ribbon, string lights, adults only or empty ice. No kids anywhere in the dating part (cards, match, blurred backgrounds). It is the plaza's "profile photo", then the match screen behind "IT'S A MATCH". | 4 s            |
 | 2    | `slot-2-holding-hands.mp4` | 4.5 to 8.4 s   | The couple skating toward camera, holding hands. Blurred behind the texts, then it pulls into focus full screen. Keep it steady.    | 5 s            |
 | 3    | `slot-3-shaky-legs.mp4`    | 8.4 to 9.0 s   | Low shot of wobbly skates, first steps, a grab for the rail or each other.                                                          | 2 s            |
 | 4    | `slot-4-laughing.mp4`      | 9.0 to 9.6 s   | Faces, close, a real laugh (a near fall is perfect).                                                                                | 2 s            |
