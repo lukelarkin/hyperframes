@@ -1,0 +1,42 @@
+{
+  "_read_me": "Every word and every slot for the NYE reel. Edit this file, then run scripts/build.py. Times are in beats so the cuts follow the song; the sunrise and the end card are in seconds.",
+  "brand": "ICP",
+  "hook": 0,
+  "hooks": [
+    { "l1": "SLEPT THROUGH MIDNIGHT?", "l2": "CALDWELL DIDN'T." },
+    { "l1": "THIS IS CALDWELL", "l2": "AT 11:59 PM" },
+    { "l1": "WHERE WERE YOU", "l2": "AT MIDNIGHT?" }
+  ],
+  "countdown": ["3", "2", "1"],
+  "midnight": { "l1": "HAPPY NEW YEAR,", "l2": "CALDWELL." },
+  "turn": { "l1": "THE FIRST MORNING", "l2": "OF 2027." },
+  "turn2": "START IT ON THE ICE.",
+  "end": { "l1": "FRIDAY, JAN 1", "l2": "FIRST SKATE AT NOON" },
+  "turnInk": "auto",
+  "gradeKnobs": { "afterdark": { "GLOW": 0.25, "GRAIN": 4, "SATK": 1.05, "HALK": "1:1:1.04" } },
+  "bpm": 120,
+  "song": {
+    "file": "",
+    "dropAt": null,
+    "_note": "file: assets/song.mp3 (or .wav/.m4a). build.py finds the BPM and the drop itself; set dropAt (seconds into the song) only to override it."
+  },
+  "sunriseSecs": 2.5,
+  "endSecs": 2.5,
+  "slots": [
+    { "id": 1, "name": "hook-face", "beats": 4, "section": "night", "want": "best face of the night, lights behind, already moving at frame 0", "grade": "afterdark", "vol": 0.25 },
+    { "id": 2, "name": "dinner", "beats": 1, "section": "night", "want": "dinner downtown: a toast, a plate landing, a laugh at the table", "grade": "afterdark", "vol": 0.25 },
+    { "id": 3, "name": "street-lights", "beats": 1, "section": "night", "want": "walking downtown under the lights, steady, 1 direction", "grade": "afterdark", "vol": 0.25 },
+    { "id": 4, "name": "ribbon", "beats": 1, "section": "night", "want": "skaters on the ribbon at night", "grade": "afterdark", "vol": 0.25 },
+    { "id": 5, "name": "breath-cocoa", "beats": 1, "section": "night", "want": "breath in the cold, cocoa steam, gloves", "grade": "afterdark", "vol": 0.25 },
+    { "id": 6, "name": "laughing", "beats": 1, "section": "night", "want": "friends laughing, close", "grade": "afterdark", "vol": 0.25 },
+    { "id": 7, "name": "count-3", "beats": 1, "section": "countdown", "want": "the crowd counting down, wide", "grade": "afterdark", "vol": 0.6 },
+    { "id": 8, "name": "count-2", "beats": 1, "section": "countdown", "want": "faces counting down, close", "grade": "afterdark", "vol": 0.6 },
+    { "id": 9, "name": "count-1", "beats": 1, "section": "countdown", "want": "phones up, eyes up, the last second", "grade": "afterdark", "vol": 0.6 },
+    { "id": 10, "name": "midnight-hug", "beats": 4, "section": "midnight", "want": "THE HUG AT 12:00. The payoff, plays through the reaction", "grade": "afterdark", "vol": 0.6, "drop": true },
+    { "id": 11, "name": "cheer-1", "beats": 1, "section": "midnight", "want": "cheering, arms up", "grade": "afterdark", "vol": 0.4 },
+    { "id": 12, "name": "cheer-2", "beats": 1, "section": "midnight", "want": "a kiss, a toast, a high five", "grade": "afterdark", "vol": 0.4 },
+    { "id": 13, "name": "cheer-3", "beats": 1, "section": "midnight", "want": "a skater or the ribbon right after midnight", "grade": "afterdark", "vol": 0.4 },
+    { "id": 14, "name": "cheer-4", "beats": 1, "section": "midnight", "want": "the last loud face of the night", "grade": "afterdark", "vol": 0.4 },
+    { "id": 15, "name": "sunrise-rink", "secs": "sunriseSecs+endSecs", "section": "plate", "want": "the empty rink at sunrise, tripod or very slow, no people. Natural sound only", "grade": "hallmark", "vol": 1.0, "stop": true }
+  ]
+}
