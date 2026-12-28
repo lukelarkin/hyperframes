@@ -12,3 +12,6 @@ assets/
 # The root .gitignore ignores compositions/ folders. Ours are source, so keep them.
 !compositions/
 !compositions/**
+
+# The face model is an .onnx file, which the root .gitattributes sends to LFS
+*.onnx

@@ -1,0 +1,31 @@
+/* motion-kit.css: styles for MK.maskType and MK.chat. Fonts load from ./fonts (SIL OFL). */
+@font-face { font-family: "Jost"; font-weight: 700; src: url("fonts/Jost-700-normal.woff2") format("woff2"); }
+@font-face { font-family: "MK UI"; font-weight: 400; src: url("fonts/inter-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "MK UI"; font-weight: 500; src: url("fonts/inter-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: "MK UI"; font-weight: 600; src: url("fonts/inter-latin-600-normal.woff2") format("woff2"); }
+
+/* masked kinetic type: wrap each line in .mk-mask, animate the .mk-line inside.
+   .mk-mask must stay position: relative, or motion-blur copies (absolute) escape the clip. */
+.mk-type { position: absolute; left: 0; width: 1080px; text-align: center; }
+.mk-mask { display: block; position: relative; overflow: hidden; padding: 0 20px 8px; }
+.mk-line { display: block; font-family: "Jost", sans-serif; font-weight: 700; color: #fff; will-change: transform; }
+/* glow is a filter on the type block (outside the masks), so the mask never clips it into a box */
+.mk-glow-night { filter: drop-shadow(0 0 17px rgba(255, 120, 220, 0.55)) drop-shadow(0 4px 9px rgba(0, 0, 0, 0.35)); }
+.mk-glow-warm { filter: drop-shadow(0 0 15px rgba(255, 214, 150, 0.5)) drop-shadow(0 3px 7px rgba(0, 0, 0, 0.25)); }
+
+/* message thread: bubbles are measured at mount, so any text fits */
+.mk-chat { position: absolute; inset: 0; font-family: "MK UI", -apple-system, sans-serif; }
+.mk-bub { position: absolute; top: 0; left: 0; will-change: transform; }
+.mk-fill { position: absolute; inset: 0; }
+.mk-bub.recv .mk-fill { background: rgba(58, 58, 62, 0.64); backdrop-filter: blur(26px) saturate(170%); -webkit-backdrop-filter: blur(26px) saturate(170%); }
+.mk-bub.sent .mk-fill { background: linear-gradient(180deg, #2a95ff 0%, #0a7cff 100%); }
+.mk-txt { position: absolute; top: 0; color: #fff; font-size: 54px; line-height: 66px; font-weight: 400; letter-spacing: -0.012em; padding: 20px 36px 22px; white-space: nowrap; }
+/* stamp and Delivered sit on footage, not black: brighter than iOS grey, with a soft dark halo (no box) */
+.mk-meta { position: absolute; top: 0; left: 0; color: rgba(255, 255, 255, 0.9); font-size: 30px; font-weight: 500; letter-spacing: -0.01em; text-shadow: 0 0 10px rgba(0, 0, 0, 0.75), 0 1px 3px rgba(0, 0, 0, 0.6); }
+.mk-meta b { font-weight: 600; color: #fff; }
+.mk-dot { position: absolute; width: 22px; height: 22px; border-radius: 50%; background: #a3a3a8; top: 39px; }
+.mk-tap { position: absolute; top: 0; left: 0; width: 92px; height: 92px; will-change: transform; }
+.mk-tap .c { position: absolute; inset: 0; border-radius: 50%; background: rgba(58, 58, 62, 0.82); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 3px solid rgba(0, 0, 0, 0.35); }
+.mk-tap .t1 { position: absolute; width: 24px; height: 24px; border-radius: 50%; right: -4px; bottom: -4px; background: rgba(58, 58, 62, 0.82); }
+.mk-tap .t2 { position: absolute; width: 11px; height: 11px; border-radius: 50%; right: -16px; bottom: -15px; background: rgba(58, 58, 62, 0.82); }
+.mk-tap svg { position: absolute; left: 22px; top: 25px; }
