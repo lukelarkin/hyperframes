@@ -6,6 +6,8 @@ The tell that makes an edit look like Canva is the motion: stock fades and scale
 
 ## The 4 moves
 
+Plus the lyric moves below, for captions that act out the words.
+
 | #   | Move                        | Call                                                   | What it does                                                                                                                                                |
 | --- | --------------------------- | ------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | 1   | Spring motion + motion blur | `MK.ease.pop / settle / gentle`, `data-hf-motion-blur` | Damped-spring eases (1 overshoot, then settle) and AE-style shutter blur on anything that moves                                                             |
@@ -50,6 +52,48 @@ MK.chat(tl, document.getElementById("chat"), {
 
 Type markup: `.mk-type` block, 1 `.mk-mask` per line, a `.mk-line` inside it with `data-hf-motion-blur='{"samplesPerFrame": 24}'`.
 
+## Lyric moves (`motion-kit-lyric.js`)
+
+Added Dec 29, 2026 from a music-video reference: captions that act out the words instead of sitting on top of the shot. Load `motion-kit-lyric.js` after `motion-kit.js` and link `motion-kit-lyric.css`.
+
+The 4 lessons it encodes:
+
+1. **Words land when they're sung or on the beat**, 1 word at a time, never as a block.
+2. **Each line gets its own move, and the move acts out the line.** The same move on every line is what reads as "AI edited it".
+3. **The type belongs to the shot.** It takes the scene's light and color, and it reacts when the scene reacts: lights pulse, lights go out, the camera pushes through.
+4. **Plain lines stay plain**, so the hero word can be loud. 1 hero word per line.
+
+| Call                                    | What it does                                                                | Fits a line like                        |
+| --------------------------------------- | --------------------------------------------------------------------------- | --------------------------------------- |
+| `MK.lyric.split(el)`                    | Wraps words in `.mk-w` and letters in `.mk-l`; returns `{ words, letters }` | (setup)                                 |
+| `MK.lyric.slice(tl, els, at)`           | The word draws itself in scanline slices, top to bottom                     | plain lines, word by word               |
+| `MK.lyric.sliceOut(tl, els, at)`        | Slices thin out, the word squashes and lifts away                           | plain exits                             |
+| `MK.lyric.bulbs(tl, letters, at, opts)` | Letters switch on like bulbs, each in a color read off the shot             | LIGHTS, GLOW, TONIGHT, ribbon nights    |
+| `MK.lyric.pulse(tl, letters, at)`       | A chase dip across lit letters on a beat                                    | the beats after a bulb word             |
+| `MK.lyric.lightsOut(tl, letters, at)`   | A chase off to unlit glass                                                  | a music dropout, "the night's over"     |
+| `MK.lyric.slam(tl, el, at)`             | Big and soft to sharp, with a small spring                                  | 1 word on the drop                      |
+| `MK.lyric.nod(tl, els, times)`          | Words drop in from above and settle                                         | "we know", "of course", "yep"           |
+| `MK.lyric.escape(tl, letters, at)`      | Letters jump out of line, then fly up off frame                             | the last line before the end card       |
+| `MK.lyric.columns(tl, letters, at)`     | A stacked column of letters drops in, top first                             | a name framing the hero on 1 or 2 sides |
+
+Markup: `.mk-slice` on any element `slice` draws; `.mk-bulb` on each letter `bulbs` lights. Bulb colors come from the shot, not the brand palette: sample 3 to 5 light colors off the frame.
+
+Lyric rules:
+
+- At most 1 loud move per line, and never the same loud move twice in a reel.
+- Keep to the reel's 1 typeface. Weight and size do the shouting.
+- A move that doesn't act out its words is decoration. Use `slice` or `maskType` instead.
+- Timing: use the song's beat map (`caldwell/tools/beatmap.py` in project files) or, when the track has vocals, word times from a transcript.
+- The scene reacts with the type: pulse the shot's brightness on a bulb chase, dim it on `lightsOut`, push the camera on `escape`.
+- Hold rules still apply: about 0.5 s plus 0.3 s a word before a line leaves.
+
+### Lyric build notes
+
+- A bulb's halo color fades with `--mk-on`. A 0 px text-shadow paints a solid colored copy of the letter, so an "off" bulb looked lit until the halo faded too.
+- GSAP reads `filter: none` as all zeros: a tween from it to `brightness(2)` starts black. Set the full filter list at 0 first (`filter: "blur(0px) brightness(1)"`) and keep the same function order in every tween.
+- Don't put `data-hf-motion-blur` on a block whose letters `escape` or `split` moves: the blur copies are cloned at attach and won't follow the letters. Escape fakes its blur with `scaleY` and a filter blur.
+- Centered rows: add about 56 px of right padding so wide words clear the TikTok right rail.
+
 ## Rules
 
 - 1 seam per reel, on the strongest cut. Hard cuts on the beat everywhere else (house rule 10: 1 transition family, 1 type style).
@@ -71,13 +115,14 @@ Type markup: `.mk-type` block, 1 `.mk-mask` per line, a `.mk-line` inside it wit
 
 ## Files
 
-| File             | Holds                                                                                      |
-| ---------------- | ------------------------------------------------------------------------------------------ |
-| `motion-kit.js`  | `window.MK`: springs, feels, `maskType`, `seam`, `chat`, `bubblePath`                      |
-| `motion-kit.css` | Fonts, type, glow, chat bubbles, stamp, tapback                                            |
-| `motion-blur.js` | HyperFrames registry `motion-blur` component (shutter sampling)                            |
-| `gsap.min.js`    | GSAP 3, local so renders need no network                                                   |
-| `fonts/`         | Jost 700 (stand-in for Futura/Nexa), Inter 400/500/600 (stand-in for SF Pro), OFL licenses |
-| `index.html`     | 5 s example                                                                                |
+| File                           | Holds                                                                                                                                                                   |
+| ------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `motion-kit.js`                | `window.MK`: springs, feels, `maskType`, `seam`, `chat`, `bubblePath`                                                                                                   |
+| `motion-kit.css`               | Fonts, type, glow, chat bubbles, stamp, tapback                                                                                                                         |
+| `motion-kit-lyric.js` / `.css` | `MK.lyric`: split, slice, bulbs, pulse, lightsOut, slam, nod, escape, columns                                                                                           |
+| `motion-blur.js`               | HyperFrames registry `motion-blur` component (shutter sampling)                                                                                                         |
+| `gsap.min.js`                  | GSAP 3, local so renders need no network                                                                                                                                |
+| `fonts/`                       | Jost 700 (stand-in for Futura/Nexa), Inter 400/500/600 (stand-in for SF Pro), Playfair Display 700/900/500 italic and Courier Prime 700 (DC article look), OFL licenses |
+| `index.html`                   | 5 s example                                                                                                                                                             |
 
 Inter stands in for SF Pro: Apple's SF Pro license reads as mock-ups only (INFERRED, not legal advice).

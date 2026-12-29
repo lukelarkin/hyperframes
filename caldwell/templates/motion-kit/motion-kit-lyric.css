@@ -1,0 +1,46 @@
+/* motion-kit-lyric.css: styles for MK.lyric (motion-kit-lyric.js). */
+
+/* words and letters from MK.lyric.split */
+.mk-w {
+  display: inline-block;
+  white-space: nowrap;
+}
+.mk-l {
+  display: inline-block;
+  will-change: transform;
+}
+
+/* slice: a stripe mask whose stripes thicken from 0 to 14 px (14 px period, so 14 px is solid).
+   The default is solid, so a word without a slice tween simply shows. */
+.mk-slice {
+  display: inline-block;
+  --mk-s: 14px;
+  -webkit-mask-image: repeating-linear-gradient(
+    180deg,
+    #000 0,
+    #000 var(--mk-s),
+    transparent var(--mk-s),
+    transparent 14px
+  );
+  mask-image: repeating-linear-gradient(
+    180deg,
+    #000 0,
+    #000 var(--mk-s),
+    transparent var(--mk-s),
+    transparent 14px
+  );
+}
+
+/* bulbs: --mk-on 0 is unlit glass, 1 is lit. --mk-c is the bulb color, sampled from the shot.
+   A white-hot core with a colored halo reads as real light, not a colored font. */
+.mk-bulb {
+  --mk-on: 0;
+  --mk-c: #ffd9a0;
+  /* the halo fades with the bulb: a 0 px shadow would paint a solid colored copy of the letter */
+  --mk-h: color-mix(in srgb, var(--mk-c) calc(var(--mk-on) * 100%), transparent);
+  color: color-mix(in srgb, #fff7e8 calc(var(--mk-on) * 100%), rgba(255, 255, 255, 0.1));
+  text-shadow:
+    0 0 calc(2px + var(--mk-on) * 10px) var(--mk-h),
+    0 0 calc(4px + var(--mk-on) * 28px) var(--mk-h),
+    0 0 calc(8px + var(--mk-on) * 64px) var(--mk-h);
+}
