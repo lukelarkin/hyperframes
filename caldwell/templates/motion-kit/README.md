@@ -81,3 +81,24 @@ Type markup: `.mk-type` block, 1 `.mk-mask` per line, a `.mk-line` inside it wit
 | `index.html`     | 5 s example                                                                                |
 
 Inter stands in for SF Pro: Apple's SF Pro license reads as mock-ups only (INFERRED, not legal advice).
+
+## Ice look (`motion-kit-ice.js`)
+
+Added Dec 31, 2026 from the designer's skate lessons video. The marketing manager wants it as the ice skating look; summer and fall get their own colors. Load `motion-kit-ice.js` after `motion-kit.js` and link `motion-kit-ice.css`. Put `class="ice-look" data-season="winter"` on `#root` (`summer` and `fall` hold placeholder colors until the designer's event kits set them). Working example: `templates/ice-look/`.
+
+| Call                           | What it does                                                                                                                                                              |
+| ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `MK.ice.nameTag(tl, el, opts)` | Newscast pop-out. Outline traces, accent fill wipes in behind a white cursor block, then wipes off to leave ink type on a soft white halo. `{ at, out, speed, maxWidth }` |
+| `MK.ice.signUp(tl, el, opts)`  | Logo badge, heavy caps headline, search-style URL pill. Slides in sideways; add `data-hf-motion-blur` for the smear. `{ at, out }`                                        |
+| `MK.ice.verdict(tl, el, opts)` | Full-frame green or red tint with a see-through check or X disc. `.ice-verdict.yes` or `.no`. `{ at, dur, x, y }`                                                         |
+| `MK.ice.card(tl, el, opts)`    | Frosted info card: accent header, ink day pills, date dots that pop 1 by 1, price pill, URL pill. `{ at, out }`                                                           |
+| `MK.ice.behind(tl, el, opts)`  | Headline behind the skater. Layer order: plate video, `.ice-head`, then `.ice-fg` holding the cut-out of the same clip. `{ at, out }`                                     |
+| `MK.ice.addSearchIcons()`      | Puts the magnifier in every `.ice-url` pill                                                                                                                               |
+
+Timing of the name tag is read frame by frame off the designer's After Effects card: in 1.5 s (outline 0.42, fill 0.75, wipe-off 0.33), out 1.65 s. `speed: 1.3` fits 10 to 15 s reels.
+
+Make the cut-out for `.ice-behind` with `npx hyperframes remove-background plate.mp4 -o plate_fg.webm --quality best`. Cut the plate first and run it on that exact file, so both have the same frames. Place the words so the skater covers part of 1 letter, never a whole word.
+
+Fonts: the designer works in Proxima Nova (licensed). Montserrat (OFL) stands in, and Playfair Display Black Italic stands in for his italic numerals, so every machine renders the same frames. Colors (sampled from his files): accent `#58D8F4`, ink `#191919`, white.
+
+His own placement puts the name tag and sign-up bar 1350 to 1580 px down, under the Instagram and TikTok caption. The kit's example keeps the same look inside the safe band in `DESIGN.md`.

@@ -1,0 +1,237 @@
+<!doctype html>
+<!--
+  ICE LOOK proof · 15 s · 1080x1920 · 30 fps · silent
+  The 5 pieces of the designer's skate lessons look, rebuilt as motion-kit calls:
+    0.0  name tag (newscast pop-out)     3.5  headline behind the skater
+    6.3  check verdict on the feet       9.7  info card with date dots
+    12.7 sign-up bar to the end
+  Plates are clean stretches of the designer's own lessons video (assets/, never in git).
+  To reuse: copy this folder to reels/<date>-<slug>/, swap the assets, the words and the times.
+-->
+<html lang="en" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="gsap.min.js"></script>
+    <script src="motion-kit.js"></script>
+    <script src="motion-kit-ice.js"></script>
+    <link rel="stylesheet" href="motion-kit.css" />
+    <link rel="stylesheet" href="motion-kit-ice.css" />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #000;
+      }
+      #root {
+        position: relative;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #000;
+      }
+      .shot {
+        position: absolute;
+        inset: 0;
+        overflow: hidden;
+      }
+      .shot video,
+      .shot img {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 1080px;
+        height: 1920px;
+        object-fit: cover;
+      }
+      #tag {
+        left: 120px;
+        top: 1072px;
+      }
+      #head {
+        top: 318px;
+      }
+      #card {
+        left: 120px;
+        top: 296px;
+      }
+      #signup {
+        left: 120px;
+        top: 1060px;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      class="ice-look"
+      data-season="winter"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="15"
+      data-width="1080"
+      data-height="1920"
+      data-fps="30"
+    >
+      <!-- plates -->
+      <div class="shot" id="s0" style="z-index: 1">
+        <img
+          id="i0"
+          class="clip"
+          data-start="0"
+          data-duration="3.5"
+          data-track-index="0"
+          src="assets/S0.png"
+          alt=""
+        />
+      </div>
+      <div class="shot" id="sA" style="z-index: 2">
+        <video
+          id="vA"
+          class="clip"
+          data-start="3.5"
+          data-duration="2.8"
+          data-track-index="0"
+          src="assets/A.mp4"
+          muted
+          playsinline
+        ></video>
+      </div>
+      <div class="shot" id="sB" style="z-index: 3">
+        <video
+          id="vB"
+          class="clip"
+          data-start="6.3"
+          data-duration="3.4"
+          data-track-index="0"
+          src="assets/B.mp4"
+          muted
+          playsinline
+        ></video>
+      </div>
+      <div class="shot" id="sC" style="z-index: 4">
+        <video
+          id="vC"
+          class="clip"
+          data-start="9.7"
+          data-duration="3.03"
+          data-track-index="0"
+          src="assets/C.mp4"
+          muted
+          playsinline
+        ></video>
+      </div>
+      <div class="shot" id="sD" style="z-index: 5">
+        <video
+          id="vD"
+          class="clip"
+          data-start="12.73"
+          data-duration="2.27"
+          data-track-index="0"
+          src="assets/D.mp4"
+          muted
+          playsinline
+        ></video>
+      </div>
+
+      <!-- 5. type behind the figure: plate (above), headline, then the cut-out of the same clip -->
+      <div class="ice-head" id="head">
+        <span class="ice-script">learn to</span>
+        <span class="mk-mask" data-layout-allow-overflow
+          ><span class="ice-caps mk-line">SKATE</span></span
+        >
+      </div>
+      <div class="ice-fg" id="fgA">
+        <video
+          id="vAfg"
+          class="clip"
+          data-start="3.5"
+          data-duration="2.8"
+          data-track-index="1"
+          src="assets/A_fg.webm"
+          muted
+          playsinline
+        ></video>
+      </div>
+
+      <!-- 1. name tag -->
+      <div class="ice-tag" id="tag">
+        <div class="ice-name">COACH NAME</div>
+        <div class="ice-role">SKATE INSTRUCTOR</div>
+      </div>
+
+      <!-- 3. verdict -->
+      <div class="ice-verdict yes" id="yes"></div>
+
+      <!-- 4. info card (facts: plaza lessons page, checked Dec 10, 2026, and the designer's card) -->
+      <div class="ice-card" id="card">
+        <div class="ice-hd">CLASSES OFFERED:</div>
+        <div class="ice-row">
+          <span class="ice-pill">TUESDAYS</span><span class="ice-rule"></span>
+          <div class="ice-when">
+            JANUARY<span class="ice-dots"
+              ><span class="ice-dot">5</span><span class="ice-dot">12</span
+              ><span class="ice-dot">19</span><span class="ice-dot">26</span></span
+            ><br />5PM <i>OR</i> 6:30PM
+          </div>
+        </div>
+        <div class="ice-row">
+          <span class="ice-pill">THURSDAYS</span><span class="ice-rule"></span>
+          <div class="ice-when">
+            JANUARY<span class="ice-dots"
+              ><span class="ice-dot">7</span><span class="ice-dot">14</span
+              ><span class="ice-dot">21</span><span class="ice-dot">28</span></span
+            ><br />5PM <i>OR</i> 6:30PM
+          </div>
+        </div>
+        <div class="ice-price">
+          <span class="ice-prog">4-WEEK<br />PROGRAM</span><span class="ice-amt">$100</span
+          ><span class="ice-fine">+ TAXES<br />AND FEES</span>
+        </div>
+        <div class="ice-more">For more information please visit:</div>
+        <div class="ice-url">indiancreekplaza.com/ice-skating-lessons</div>
+      </div>
+
+      <!-- 2. sign-up bar -->
+      <div class="ice-signup" id="signup" data-hf-motion-blur='{"samplesPerFrame": 16}'>
+        <div class="ice-badge"><img src="assets/icp-oval-logo.png" alt="Indian Creek Plaza" /></div>
+        <div class="ice-bar">
+          <div class="ice-cta">SIGN UP FOR SKATE LESSONS!</div>
+          <div class="ice-url">indiancreekplaza.com</div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      MK.ice.addSearchIcons();
+
+      // plates: slow pushes, never a dead hold
+      tl.fromTo(
+        "#i0",
+        { scale: 1 },
+        { scale: 1.06, duration: 3.5, ease: "none", immediateRender: true },
+        0,
+      );
+
+      MK.ice.nameTag(tl, "#tag", { at: 0.15, out: 2.25, speed: 1.3 });
+      MK.ice.behind(tl, "#head", { at: 3.5, out: 6.05 });
+      MK.ice.verdict(tl, "#yes", { at: 8.45, dur: 0.75, y: 960 });
+      MK.ice.card(tl, "#card", { at: 9.8, out: 12.45 });
+      MK.ice.signUp(tl, "#signup", { at: 12.85 });
+
+      tl.to({}, { duration: 0.001 }, 14.999);
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+    <script src="motion-blur.js"></script>
+  </body>
+</html>
