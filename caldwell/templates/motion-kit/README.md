@@ -86,14 +86,15 @@ Inter stands in for SF Pro: Apple's SF Pro license reads as mock-ups only (INFER
 
 Added Dec 31, 2026 from the designer's skate lessons video. The marketing manager wants it as the ice skating look; summer and fall get their own colors. Load `motion-kit-ice.js` after `motion-kit.js` and link `motion-kit-ice.css`. Put `class="ice-look" data-season="winter"` on `#root` (`summer` and `fall` hold placeholder colors until the designer's event kits set them). Working example: `templates/ice-look/`.
 
-| Call                           | What it does                                                                                                                                                              |
-| ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `MK.ice.nameTag(tl, el, opts)` | Newscast pop-out. Outline traces, accent fill wipes in behind a white cursor block, then wipes off to leave ink type on a soft white halo. `{ at, out, speed, maxWidth }` |
-| `MK.ice.signUp(tl, el, opts)`  | Logo badge, heavy caps headline, search-style URL pill. Slides in sideways; add `data-hf-motion-blur` for the smear. `{ at, out }`                                        |
-| `MK.ice.verdict(tl, el, opts)` | Full-frame green or red tint with a see-through check or X disc. `.ice-verdict.yes` or `.no`. `{ at, dur, x, y }`                                                         |
-| `MK.ice.card(tl, el, opts)`    | Frosted info card: accent header, ink day pills, date dots that pop 1 by 1, price pill, URL pill. `{ at, out }`                                                           |
-| `MK.ice.behind(tl, el, opts)`  | Headline behind the skater. Layer order: plate video, `.ice-head`, then `.ice-fg` holding the cut-out of the same clip. `{ at, out }`                                     |
-| `MK.ice.addSearchIcons()`      | Puts the magnifier in every `.ice-url` pill                                                                                                                               |
+| Call                           | What it does                                                                                                                                                               |
+| ------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `MK.ice.nameTag(tl, el, opts)` | Newscast pop-out. Outline traces, accent fill wipes in behind a white cursor block, then wipes off to leave ink type on a soft white halo. `{ at, out, speed, maxWidth }`  |
+| `MK.ice.signUp(tl, el, opts)`  | Logo badge, heavy caps headline, search-style URL pill. Slides in sideways; add `data-hf-motion-blur` for the smear. `{ at, out }`                                         |
+| `MK.ice.verdict(tl, el, opts)` | Full-frame green or red tint with a see-through check or X disc. `.ice-verdict.yes` or `.no`. `{ at, dur, x, y }`                                                          |
+| `MK.ice.card(tl, el, opts)`    | Frosted info card: accent header, ink day pills, date dots that pop 1 by 1, price pill, URL pill. `{ at, out }`                                                            |
+| `MK.ice.behind(tl, el, opts)`  | Headline behind the skater. Layer order: plate video, `.ice-head`, then `.ice-fg` holding the cut-out of the same clip. `{ at, out }`                                      |
+| `MK.ice.pair(tl, el, opts)`    | Caps + script title. Logo fades up, caps land word by word from a blur, the script wipes on, slow push, zoom-through exit. `{ at, out, exit: "zoom" or "fade", maxWidth }` |
+| `MK.ice.addSearchIcons()`      | Puts the magnifier in every `.ice-url` pill                                                                                                                                |
 
 Timing of the name tag is read frame by frame off the designer's After Effects card: in 1.5 s (outline 0.42, fill 0.75, wipe-off 0.33), out 1.65 s. `speed: 1.3` fits 10 to 15 s reels.
 
@@ -102,3 +103,15 @@ Make the cut-out for `.ice-behind` with `npx hyperframes remove-background plate
 Fonts: the designer works in Proxima Nova (licensed). Montserrat (OFL) stands in, and Playfair Display Black Italic stands in for his italic numerals, so every machine renders the same frames. Colors (sampled from his files): accent `#58D8F4`, ink `#191919`, white.
 
 His own placement puts the name tag and sign-up bar 1350 to 1580 px down, under the Instagram and TikTok caption. The kit's example keeps the same look inside the safe band in `DESIGN.md`.
+
+### Caps + script pair (`MK.ice.pair`)
+
+Added Jan 1, 2027 from the designer's Who's Who on the Ice opener and its landscape cover. Working example: `templates/ice-pair/` (6 s proof, plus `cover.html` for still covers).
+
+- Words: caps name the thing in 1 or 2 words (`WHO'S WHO`, `SKATE NIGHTS`). The script is a short lowercase phrase under it (`on the ice`). Never a whole sentence in script, never script above the caps.
+- Build: heavy condensed white caps fading to cool grey at the feet, soft dark drop shadow. Thin sky-blue italic (`--ice-script`, `#00B4FA` sampled) set about as wide as the caps, starting a little in from the left, laid IN FRONT across the caps' feet so only its tall letters and i dots cross into them. Logo (optional) sits just above and tucks under the caps.
+- Timing read off his title at 60 fps: logo up, caps words 0.13 s apart from a blur, script wiped on left to right in about 0.35 s, the lockup creeps forward through the hold, then zooms past the camera into the cut (about 0.4 s). Aim the exit so it lands on the cut.
+- Cover: `.ice-pair.tilt` climbs the pair in perspective, like his landscape cover. Stills only (GSAP would overwrite the 3D transform). Render: `node render-covers.cjs` in the template folder.
+- Fonts: his caps read as Impact-like, his script as a Garamond or Minion-like italic (both INFERRED from frames, no font data in the files). Anton and EB Garamond Medium Italic (OFL) stand in.
+- Placement: his title sits mid-frame and wider (about 870 of 1080 px). Ours is 730 px wide inside the safe band, so the push still clears the TikTok rail.
+- Contrast: sky blue on bright ice measures 1.4 to 2:1 in `check`, and "ice" measures against the white caps it overlaps. His title reads the same. A navy glow helps it read; put the pair over the darker part of the shot.

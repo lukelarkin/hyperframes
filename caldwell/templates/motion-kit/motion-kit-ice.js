@@ -13,6 +13,8 @@
     MK.ice.card(tl, el, opts)      frosted info card: header, rows, date dots pop 1 by 1.
     MK.ice.behind(tl, el, opts)    headline that sits behind the skater (plate, then this, then the
                                    cut-out from `npx hyperframes remove-background` on top).
+    MK.ice.pair(tl, el, opts)      caps + script title (his Who's Who opener): logo, caps word by word,
+                                  script wiped on left to right, slow push, zoom-through exit.
 
   Load order: gsap.min.js, motion-kit.js, motion-kit-ice.js, your timeline script, motion-blur.js last.
   Write all words in markup, not from script, so HyperFrames loads the fonts before anything is measured.
@@ -362,12 +364,117 @@
       tl.to(root, { opacity: 0, y: -30, duration: 0.25, ease: "power2.in" }, o.out);
   }
 
+  // ---------- 6. caps + script pair ----------
+  // Timing read off his Who's Who title at 60 fps: logo fades up, each caps word lands from a blur
+  // about 0.13 s apart, the script wipes on left to right in about 0.35 s, the lockup creeps forward
+  // through the hold, then zooms past the camera into the next shot.
+  // opts: { at, out (start of the exit), exit: "zoom" (default) or "fade", maxWidth (px, default 730) }
+  function pair(tl, root, opts) {
+    root = node(root);
+    const o = opts || {};
+    const at = o.at || 0;
+    const maxW = o.maxWidth || 730;
+    const logo = root.querySelector(".ice-pair-logo");
+    const capsLine = root.querySelector(".ice-pair-caps");
+    const scriptLine = root.querySelector(".ice-pair-script");
+    const caps = capsLine ? capsLine.querySelectorAll(".ice-w") : [];
+    const script = scriptLine ? scriptLine.querySelectorAll(".ice-w") : [];
+
+    // fit: shrink both lines together until the wider one fits
+    if (capsLine) {
+      let k = 1;
+      const wide = function () {
+        return Math.max(capsLine.scrollWidth, scriptLine ? scriptLine.scrollWidth : 0);
+      };
+      const cf = parseFloat(getComputedStyle(capsLine).fontSize);
+      const sf = scriptLine ? parseFloat(getComputedStyle(scriptLine).fontSize) : 0;
+      const sm = scriptLine ? parseFloat(getComputedStyle(scriptLine).marginTop) : 0;
+      while (wide() > maxW && k > 0.5) {
+        k -= 0.02;
+        capsLine.style.fontSize = cf * k + "px";
+        if (scriptLine) {
+          scriptLine.style.fontSize = sf * k + "px";
+          scriptLine.style.marginTop = sm * k + "px";
+        }
+      }
+    }
+
+    if (logo) {
+      tl.fromTo(
+        logo,
+        { opacity: 0, y: 14 },
+        { opacity: 1, y: 0, duration: 0.25, ease: ease.gentle, immediateRender: true },
+        at,
+      );
+    }
+    const c0 = at + (logo ? 0.13 : 0);
+    if (caps.length) {
+      tl.fromTo(
+        caps,
+        { opacity: 0, scale: 1.08, filter: "blur(16px)" },
+        {
+          opacity: 1,
+          scale: 1,
+          filter: "blur(0px)",
+          duration: 0.14,
+          ease: "power2.out",
+          stagger: 0.13,
+          immediateRender: true,
+        },
+        c0,
+      );
+    }
+    const s0 = c0 + 0.13 * Math.max(caps.length - 1, 0) + 0.12;
+    if (script.length) {
+      // each word fades up from a soft blur as the wipe passes it
+      tl.fromTo(
+        script,
+        { opacity: 0, x: -18, filter: "blur(6px)" },
+        {
+          opacity: 1,
+          x: 0,
+          filter: "blur(0px)",
+          duration: 0.2,
+          ease: "power1.out",
+          stagger: 0.35 / script.length,
+          immediateRender: true,
+        },
+        s0,
+      );
+    }
+    const end = o.out != null ? o.out : at + 3.6;
+    tl.fromTo(
+      root,
+      { scale: 1, filter: "blur(0px)" },
+      {
+        scale: 1.045,
+        filter: "blur(0px)",
+        duration: Math.max(end - at, 0.1),
+        ease: "none",
+        immediateRender: true,
+      },
+      at,
+    );
+    if (o.out != null) {
+      if (o.exit === "fade") {
+        tl.to(root, { opacity: 0, duration: 0.25, ease: "power2.in" }, o.out);
+      } else {
+        tl.to(
+          root,
+          { scale: 1.9, opacity: 0, filter: "blur(10px)", duration: 0.4, ease: "power3.in" },
+          o.out,
+        );
+      }
+    }
+  }
+
   window.MK.ice = {
     nameTag: nameTag,
     signUp: signUp,
     verdict: verdict,
     card: card,
     behind: behind,
+    pair: pair,
     addSearchIcons: addSearchIcons,
   };
 })();

@@ -34,6 +34,19 @@
   font-style: italic;
   src: url("fonts/playfair-display-latin-900-italic.woff2") format("woff2");
 }
+/* the caps + script pairing (6): the designer's heavy condensed caps (Impact-like, INFERRED) and
+   his thin italic serif (Garamond or Minion-like, INFERRED). Anton and EB Garamond Italic stand in. */
+@font-face {
+  font-family: "Ice Display";
+  font-weight: 400;
+  src: url("fonts/anton-latin-400-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Ice Script";
+  font-weight: 500;
+  font-style: italic;
+  src: url("fonts/eb-garamond-latin-500-italic.woff2") format("woff2");
+}
 
 /* palette: winter values are sampled from the designer's own files (title card and lessons card).
    summer and fall are PLACEHOLDERS until the designer sets them in each event's visual kit. */
@@ -44,12 +57,15 @@
   --ice-yes: 45, 200, 49;
   --ice-no: 215, 38, 43;
   --ice-logo-ground: #ffffff;
+  --ice-script: #00b4fa; /* sampled from the script words in his Who's Who title */
 }
 .ice-look[data-season="summer"] {
   --ice-accent: #f4c542;
+  --ice-script: #ff7a45;
 }
 .ice-look[data-season="fall"] {
   --ice-accent: #e07a3f;
+  --ice-script: #c8502a;
 }
 
 /* 1. NAME TAG: the newscast pop-out. Write the name and role in markup; JS builds the rest. */
@@ -360,14 +376,14 @@
   display: block;
   position: relative;
   left: -150px;
-  rotate: -7deg;
-  margin-bottom: -30px;
-  font-family: "Ice Numeral", serif;
+  margin-bottom: -46px;
+  font-family: "Ice Script", serif;
   font-style: italic;
-  font-weight: 900;
-  font-size: 132px;
+  font-weight: 500;
+  font-size: 150px;
   line-height: 1;
-  color: var(--ice-accent);
+  letter-spacing: 0.05em;
+  color: var(--ice-script);
   text-shadow:
     0 2px 3px rgba(0, 40, 60, 0.55),
     0 6px 22px rgba(0, 30, 50, 0.55);
@@ -385,4 +401,74 @@
   width: 1080px;
   height: 1920px;
   object-fit: cover;
+}
+
+/* 6. CAPS + SCRIPT PAIR: heavy white caps, a thin sky-blue italic laid across their feet.
+   His rule (Who's Who title): caps name the thing, the script is a short lowercase phrase
+   ("on the ice"), set about 90% of the caps width, starting a little in from the left.
+   The script sits in FRONT: only its tall letters and i dots cross into the caps.
+   Markup: <div class="ice-pair"><img class="ice-pair-logo" src="..."> (optional)
+     <div class="ice-pair-caps"><span class="ice-w">WHO'S</span> <span class="ice-w">WHO</span></div>
+     <div class="ice-pair-script"><span class="ice-w">on</span> <span class="ice-w">the</span> ...</div></div>
+   Sizes are set for a 730 px lockup, so the 4.5% push still ends inside 120 to 888 across;
+   MK.ice.pair fits longer words. */
+.ice-pair {
+  position: absolute;
+  z-index: 30;
+  left: 140px;
+  width: 730px;
+  text-align: center;
+  transform-origin: 50% 60%;
+}
+.ice-pair-logo {
+  display: block;
+  width: 330px;
+  margin: 0 auto -18px;
+  position: relative;
+  z-index: 1;
+}
+.ice-pair-caps {
+  position: relative;
+  z-index: 2;
+  font-family: "Ice Display", sans-serif;
+  font-size: 200px;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  color: #ffffff;
+  filter: drop-shadow(0 8px 14px rgba(10, 18, 40, 0.55));
+}
+.ice-pair-caps .ice-w,
+.ice-pair-script .ice-w {
+  display: inline-block;
+}
+/* white into a cool grey at the feet, the same as his caps */
+.ice-pair-caps .ice-w {
+  background: linear-gradient(180deg, #ffffff 0%, #f6f6f7 48%, #cfd2d6 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.ice-pair-script {
+  position: relative;
+  z-index: 3;
+  margin-top: -84px;
+  padding-left: 60px;
+  font-family: "Ice Script", serif;
+  font-style: italic;
+  font-weight: 500;
+  font-size: 170px;
+  line-height: 1;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+  color: var(--ice-script);
+  /* a soft navy glow keeps the thin script readable on bright ice and over the white caps */
+  text-shadow:
+    0 0 3px rgba(0, 18, 45, 0.75),
+    0 2px 10px rgba(0, 18, 45, 0.7),
+    0 0 28px rgba(0, 18, 45, 0.55);
+}
+/* cover version: the same pair climbing in perspective, after his Who's Who landscape cover */
+.ice-pair.tilt {
+  transform: perspective(1600px) rotateY(-24deg) rotateZ(-15deg);
 }
