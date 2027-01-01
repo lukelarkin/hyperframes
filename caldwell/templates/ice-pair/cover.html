@@ -1,0 +1,101 @@
+<!doctype html>
+<!--
+  ICE PAIR covers: stills, not video. Render: node render-covers.cjs (writes renders/cover-h.png and cover-v.png).
+  ?v=h  1920x1080 thumbnail, the pair climbing in perspective (after his Who's Who landscape cover)
+  ?v=v  1080x1920 reel cover, the pair straight, inside the safe band
+-->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="stylesheet" href="motion-kit-ice.css" />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        overflow: hidden;
+        background: #000;
+      }
+      .frame {
+        position: relative;
+        overflow: hidden;
+      }
+      .frame > img.bg {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .h {
+        width: 1920px;
+        height: 1080px;
+      }
+      .v {
+        width: 1080px;
+        height: 1920px;
+      }
+      .h .logo {
+        position: absolute;
+        left: 70px;
+        top: 36px;
+        width: 620px;
+        z-index: 31;
+        filter: drop-shadow(0 10px 24px rgba(0, 10, 30, 0.5));
+      }
+      .h .ice-pair {
+        left: 70px;
+        top: 590px;
+        width: 1200px;
+        text-align: left;
+        transform-origin: 0% 100%;
+      }
+      .h .ice-pair-caps {
+        font-size: 240px;
+      }
+      .h .ice-pair-script {
+        font-size: 200px;
+        margin-top: -100px;
+        padding-left: 150px;
+      }
+      .v .ice-pair {
+        top: 290px;
+      }
+      .v .ice-pair-caps {
+        font-size: 176px;
+      }
+      .v .ice-pair-script {
+        font-size: 150px;
+        margin-top: -74px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="frame h ice-look" id="h" data-season="winter">
+      <img class="bg" src="assets/cover-h.png" alt="" />
+      <img class="logo" src="assets/icp-oval-logo.png" alt="Indian Creek Plaza" />
+      <div class="ice-pair tilt">
+        <div class="ice-pair-caps">
+          <span class="ice-w">WHO&rsquo;S</span> <span class="ice-w">WHO</span>
+        </div>
+        <div class="ice-pair-script"><span class="ice-w">on the ice</span></div>
+      </div>
+    </div>
+    <div class="frame v ice-look" id="v" data-season="winter">
+      <img class="bg" src="assets/cover-v.png" alt="" />
+      <div class="ice-pair">
+        <img class="ice-pair-logo" src="assets/icp-oval-logo.png" alt="Indian Creek Plaza" />
+        <div class="ice-pair-caps">
+          <span class="ice-w">WHO&rsquo;S</span> <span class="ice-w">WHO</span>
+        </div>
+        <div class="ice-pair-script"><span class="ice-w">on the ice</span></div>
+      </div>
+    </div>
+    <script>
+      const v = new URLSearchParams(location.search).get("v") || "h";
+      document.getElementById(v === "h" ? "v" : "h").remove();
+    </script>
+  </body>
+</html>

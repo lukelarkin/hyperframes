@@ -1,0 +1,474 @@
+/* motion-kit-ice.css: the ice look, after the designer's skate lessons video (Dec 31, 2026).
+   Recolor by season with data-season on the .ice-look root. Fonts load from ./fonts (SIL OFL).
+   The designer works in Proxima Nova (licensed). Montserrat (OFL) stands in everywhere, so every
+   machine renders the same frames. Playfair Display Black Italic stands in for his italic numerals. */
+@font-face {
+  font-family: "Ice Sans";
+  font-weight: 400;
+  font-style: italic;
+  src: url("fonts/montserrat-latin-400-italic.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Ice Sans";
+  font-weight: 500;
+  src: url("fonts/montserrat-latin-500-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Ice Sans";
+  font-weight: 700;
+  src: url("fonts/montserrat-latin-700-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Ice Sans";
+  font-weight: 800;
+  src: url("fonts/montserrat-latin-800-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Ice Sans";
+  font-weight: 900;
+  src: url("fonts/montserrat-latin-900-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Ice Numeral";
+  font-weight: 900;
+  font-style: italic;
+  src: url("fonts/playfair-display-latin-900-italic.woff2") format("woff2");
+}
+/* the caps + script pairing (6): the designer's heavy condensed caps (Impact-like, INFERRED) and
+   his thin italic serif (Garamond or Minion-like, INFERRED). Anton and EB Garamond Italic stand in. */
+@font-face {
+  font-family: "Ice Display";
+  font-weight: 400;
+  src: url("fonts/anton-latin-400-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Ice Script";
+  font-weight: 500;
+  font-style: italic;
+  src: url("fonts/eb-garamond-latin-500-italic.woff2") format("woff2");
+}
+
+/* palette: winter values are sampled from the designer's own files (title card and lessons card).
+   summer and fall are PLACEHOLDERS until the designer sets them in each event's visual kit. */
+.ice-look {
+  --ice-accent: #58d8f4;
+  --ice-ink: #191919;
+  --ice-paper: #ffffff;
+  --ice-yes: 45, 200, 49;
+  --ice-no: 215, 38, 43;
+  --ice-logo-ground: #ffffff;
+  --ice-script: #00b4fa; /* sampled from the script words in his Who's Who title */
+}
+.ice-look[data-season="summer"] {
+  --ice-accent: #f4c542;
+  --ice-script: #ff7a45;
+}
+.ice-look[data-season="fall"] {
+  --ice-accent: #e07a3f;
+  --ice-script: #c8502a;
+}
+
+/* 1. NAME TAG: the newscast pop-out. Write the name and role in markup; JS builds the rest. */
+.ice-tag {
+  position: absolute;
+  z-index: 40;
+  font-family: "Ice Sans", sans-serif;
+}
+.ice-tag .ice-name {
+  position: relative;
+  z-index: 3;
+  font-weight: 800;
+  font-size: 54px;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  color: var(--ice-ink);
+  white-space: nowrap;
+  padding: 14px 24px 12px;
+}
+.ice-tag .ice-role {
+  position: absolute;
+  z-index: 3;
+  left: 24px;
+  font-weight: 500;
+  font-size: 28px;
+  letter-spacing: 0.01em;
+  color: var(--ice-paper);
+  white-space: nowrap;
+  text-shadow: 0 0 6px rgba(0, 0, 0, 0.35);
+}
+.ice-tag .ice-halo {
+  position: absolute;
+  z-index: 0;
+  left: -34px;
+  top: -30px;
+  right: -34px;
+  bottom: -64px;
+  background: rgba(255, 255, 255, 0.62);
+  border-radius: 40px;
+  filter: blur(26px);
+}
+.ice-tag .ice-edge {
+  position: absolute;
+  z-index: 4;
+  background: var(--ice-accent);
+}
+.ice-tag .ice-fill {
+  position: absolute;
+  z-index: 5;
+  inset: 0;
+  background: var(--ice-accent);
+  overflow: hidden;
+}
+.ice-tag .ice-fill .ice-name {
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: var(--ice-paper);
+}
+.ice-tag .ice-cursor {
+  position: absolute;
+  z-index: 6;
+  top: 4px;
+  bottom: 4px;
+  width: 20px;
+  background: var(--ice-paper);
+}
+.ice-tag .ice-rolebar {
+  position: absolute;
+  z-index: 5;
+  background: var(--ice-accent);
+}
+
+/* 2. SIGN-UP BAR: logo badge on a white pill, headline, search-style URL pill */
+.ice-signup {
+  position: absolute;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  font-family: "Ice Sans", sans-serif;
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.28));
+}
+.ice-signup .ice-badge {
+  position: relative;
+  z-index: 2;
+  flex: none;
+  width: 188px;
+  background: var(--ice-logo-ground);
+  border-radius: 50%;
+  padding: 12px 16px;
+}
+.ice-signup .ice-badge img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.ice-signup .ice-bar {
+  position: relative;
+  z-index: 1;
+  margin-left: -34px;
+  padding: 14px 22px 14px 46px;
+  background: var(--ice-paper);
+  border-radius: 0 999px 999px 0;
+}
+.ice-signup .ice-cta {
+  font-weight: 900;
+  font-size: 28px;
+  line-height: 1.05;
+  letter-spacing: 0.005em;
+  color: var(--ice-ink);
+  white-space: nowrap;
+}
+.ice-url {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 8px;
+  padding: 6px 22px 7px 16px;
+  border: 3px solid var(--ice-ink);
+  border-radius: 999px;
+  font-family: "Ice Sans", sans-serif;
+  font-weight: 500;
+  font-size: 28px;
+  color: var(--ice-ink);
+  white-space: nowrap;
+}
+.ice-url svg {
+  flex: none;
+}
+
+/* 3. VERDICT: full-frame tint + check or X disc */
+.ice-verdict {
+  position: absolute;
+  inset: 0;
+  z-index: 35;
+  pointer-events: none;
+}
+.ice-verdict .ice-tint {
+  position: absolute;
+  inset: 0;
+}
+.ice-verdict .ice-disc {
+  position: absolute;
+  width: 640px;
+  height: 640px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.ice-verdict.yes .ice-tint {
+  background: rgba(var(--ice-yes), 0.3);
+}
+.ice-verdict.yes .ice-disc {
+  background: rgba(var(--ice-yes), 0.66);
+}
+.ice-verdict.no .ice-tint {
+  background: rgba(var(--ice-no), 0.36);
+}
+.ice-verdict.no .ice-disc {
+  background: rgba(var(--ice-no), 0.72);
+}
+
+/* 4. INFO CARD: frosted white card, accent header, ink day pills, accent date dots */
+.ice-card {
+  position: absolute;
+  z-index: 30;
+  width: 768px;
+  padding: 30px 36px 32px;
+  border-radius: 30px;
+  background: linear-gradient(
+    160deg,
+    rgba(255, 255, 255, 0.97) 0%,
+    rgba(255, 255, 255, 0.9) 60%,
+    rgba(255, 255, 255, 0.74) 100%
+  );
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  font-family: "Ice Sans", sans-serif;
+  color: var(--ice-ink);
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.22);
+}
+.ice-card .ice-hd {
+  font-weight: 900;
+  font-size: 40px;
+  letter-spacing: 0.01em;
+  color: var(--ice-accent);
+  text-align: center;
+  margin-bottom: 20px;
+  -webkit-text-stroke: 0.5px rgba(0, 0, 0, 0.05);
+}
+.ice-card .ice-row {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 18px;
+}
+.ice-pill {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 236px;
+  padding: 13px 10px 11px;
+  border-radius: 999px;
+  background: var(--ice-ink);
+  color: var(--ice-paper);
+  font-family: "Ice Sans", sans-serif;
+  font-weight: 800;
+  font-size: 32px;
+  letter-spacing: 0.01em;
+}
+.ice-card .ice-rule {
+  flex: none;
+  width: 3px;
+  height: 84px;
+  background: var(--ice-ink);
+  opacity: 0.85;
+}
+.ice-card .ice-when {
+  font-weight: 800;
+  font-size: 34px;
+  line-height: 1.08;
+  white-space: nowrap;
+}
+.ice-card .ice-when i {
+  font-style: italic;
+  font-weight: 700;
+  font-size: 28px;
+}
+.ice-dots {
+  display: inline-flex;
+  vertical-align: middle;
+  margin-left: 6px;
+}
+.ice-dot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 54px;
+  height: 54px;
+  margin-left: -5px;
+  border-radius: 50%;
+  background: var(--ice-accent);
+  font-family: "Ice Numeral", serif;
+  font-style: italic;
+  font-weight: 900;
+  font-size: 31px;
+  color: var(--ice-ink);
+}
+.ice-card .ice-price {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  margin: 4px 0 16px;
+  padding: 10px 30px;
+  border-radius: 999px;
+  background: var(--ice-ink);
+  color: var(--ice-paper);
+}
+.ice-card .ice-price .ice-prog {
+  font-weight: 700;
+  font-size: 30px;
+  letter-spacing: 0.22em;
+  line-height: 1.15;
+  text-align: center;
+}
+.ice-card .ice-price .ice-amt {
+  font-family: "Ice Numeral", serif;
+  font-style: italic;
+  font-weight: 900;
+  font-size: 82px;
+  line-height: 1;
+}
+.ice-card .ice-price .ice-fine {
+  font-style: italic;
+  font-weight: 400;
+  font-size: 28px;
+  line-height: 1.1;
+}
+.ice-card .ice-more {
+  font-style: italic;
+  font-weight: 400;
+  font-size: 28px;
+  margin-bottom: 4px;
+}
+
+/* 5. TYPE BEHIND THE FIGURE: plate video, then this headline, then the cut-out of the same clip on top */
+.ice-head {
+  position: absolute;
+  z-index: 20;
+  left: 0;
+  width: 1080px;
+  text-align: center;
+  font-family: "Ice Sans", sans-serif;
+}
+.ice-head .ice-caps {
+  display: block;
+  font-weight: 900;
+  font-size: 196px;
+  line-height: 0.9;
+  letter-spacing: -0.005em;
+  color: var(--ice-paper);
+  text-shadow: 0 6px 24px rgba(0, 0, 0, 0.25);
+}
+.ice-head .ice-script {
+  display: block;
+  position: relative;
+  left: -150px;
+  margin-bottom: -46px;
+  font-family: "Ice Script", serif;
+  font-style: italic;
+  font-weight: 500;
+  font-size: 150px;
+  line-height: 1;
+  letter-spacing: 0.05em;
+  color: var(--ice-script);
+  text-shadow:
+    0 2px 3px rgba(0, 40, 60, 0.55),
+    0 6px 22px rgba(0, 30, 50, 0.55);
+}
+.ice-fg {
+  position: absolute;
+  inset: 0;
+  z-index: 25;
+  overflow: hidden;
+}
+.ice-fg video {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1080px;
+  height: 1920px;
+  object-fit: cover;
+}
+
+/* 6. CAPS + SCRIPT PAIR: heavy white caps, a thin sky-blue italic laid across their feet.
+   His rule (Who's Who title): caps name the thing, the script is a short lowercase phrase
+   ("on the ice"), set about 90% of the caps width, starting a little in from the left.
+   The script sits in FRONT: only its tall letters and i dots cross into the caps.
+   Markup: <div class="ice-pair"><img class="ice-pair-logo" src="..."> (optional)
+     <div class="ice-pair-caps"><span class="ice-w">WHO'S</span> <span class="ice-w">WHO</span></div>
+     <div class="ice-pair-script"><span class="ice-w">on</span> <span class="ice-w">the</span> ...</div></div>
+   Sizes are set for a 730 px lockup, so the 4.5% push still ends inside 120 to 888 across;
+   MK.ice.pair fits longer words. */
+.ice-pair {
+  position: absolute;
+  z-index: 30;
+  left: 140px;
+  width: 730px;
+  text-align: center;
+  transform-origin: 50% 60%;
+}
+.ice-pair-logo {
+  display: block;
+  width: 330px;
+  margin: 0 auto -18px;
+  position: relative;
+  z-index: 1;
+}
+.ice-pair-caps {
+  position: relative;
+  z-index: 2;
+  font-family: "Ice Display", sans-serif;
+  font-size: 200px;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  color: #ffffff;
+  filter: drop-shadow(0 8px 14px rgba(10, 18, 40, 0.55));
+}
+.ice-pair-caps .ice-w,
+.ice-pair-script .ice-w {
+  display: inline-block;
+}
+/* white into a cool grey at the feet, the same as his caps */
+.ice-pair-caps .ice-w {
+  background: linear-gradient(180deg, #ffffff 0%, #f6f6f7 48%, #cfd2d6 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.ice-pair-script {
+  position: relative;
+  z-index: 3;
+  margin-top: -84px;
+  padding-left: 60px;
+  font-family: "Ice Script", serif;
+  font-style: italic;
+  font-weight: 500;
+  font-size: 170px;
+  line-height: 1;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+  color: var(--ice-script);
+  /* a soft navy glow keeps the thin script readable on bright ice and over the white caps */
+  text-shadow:
+    0 0 3px rgba(0, 18, 45, 0.75),
+    0 2px 10px rgba(0, 18, 45, 0.7),
+    0 0 28px rgba(0, 18, 45, 0.55);
+}
+/* cover version: the same pair climbing in perspective, after his Who's Who landscape cover */
+.ice-pair.tilt {
+  transform: perspective(1600px) rotateY(-24deg) rotateZ(-15deg);
+}

@@ -1,0 +1,148 @@
+<!doctype html>
+<!--
+  ICE PAIR proof · 6 s · 1080x1920 · 30 fps · silent
+  The designer's caps + script pairing (his Who's Who on the Ice opener), as MK.ice.pair:
+    0.0  logo, "WHO'S WHO" word by word, "on the ice" wiped on, push, zoom-through exit
+    3.1  the same pair with no logo, a fade exit (the plain variant)
+  Plates are clean stretches of the designer's Who's Who video (assets/, never in git).
+  To reuse: copy this folder to reels/<date>-<slug>/, swap the assets, the words and the times.
+  Words rule: caps name the thing (1 to 2 words), the script is a short lowercase phrase.
+-->
+<html lang="en" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="gsap.min.js"></script>
+    <script src="motion-kit.js"></script>
+    <script src="motion-kit-ice.js"></script>
+    <link rel="stylesheet" href="motion-kit.css" />
+    <link rel="stylesheet" href="motion-kit-ice.css" />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #000;
+      }
+      #root {
+        position: relative;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #000;
+      }
+      .shot {
+        position: absolute;
+        inset: 0;
+        overflow: hidden;
+      }
+      .shot video {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 1080px;
+        height: 1920px;
+        object-fit: cover;
+      }
+      #pair1 {
+        top: 330px;
+      }
+      #pair2 {
+        top: 560px;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      class="ice-look"
+      data-season="winter"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="6"
+      data-width="1080"
+      data-height="1920"
+      data-fps="30"
+    >
+      <div class="shot" id="s1" style="z-index: 1">
+        <video
+          id="v1"
+          class="clip"
+          data-start="0"
+          data-duration="3.1"
+          data-track-index="0"
+          src="assets/P1.mp4"
+          muted
+          playsinline
+        ></video>
+      </div>
+      <div class="shot" id="s2" style="z-index: 2">
+        <video
+          id="v2"
+          class="clip"
+          data-start="3.1"
+          data-duration="2.9"
+          data-track-index="0"
+          src="assets/P2.mp4"
+          muted
+          playsinline
+        ></video>
+      </div>
+
+      <!-- 6. caps + script pair, with the logo -->
+      <div class="ice-pair" id="pair1">
+        <img class="ice-pair-logo" src="assets/icp-oval-logo.png" alt="Indian Creek Plaza" />
+        <div class="ice-pair-caps">
+          <span class="ice-w">WHO&rsquo;S</span> <span class="ice-w">WHO</span>
+        </div>
+        <div class="ice-pair-script">
+          <span class="ice-w">on</span> <span class="ice-w">the</span>
+          <span class="ice-w">ice</span>
+        </div>
+      </div>
+
+      <!-- 6. the plain variant: no logo, fade out -->
+      <div class="ice-pair" id="pair2">
+        <div class="ice-pair-caps">
+          <span class="ice-w">SKATE</span> <span class="ice-w">NIGHTS</span>
+        </div>
+        <div class="ice-pair-script">
+          <span class="ice-w">on</span> <span class="ice-w">the</span>
+          <span class="ice-w">ribbon</span>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+
+      // plates: slow pushes, never a dead hold
+      tl.fromTo(
+        "#v1",
+        { scale: 1 },
+        { scale: 1.05, duration: 3.1, ease: "none", immediateRender: true },
+        0,
+      );
+      tl.fromTo(
+        "#v2",
+        { scale: 1 },
+        { scale: 1.05, duration: 2.9, ease: "none", immediateRender: true },
+        3.1,
+      );
+
+      MK.ice.pair(tl, "#pair1", { at: 0.2, out: 2.75 });
+      MK.ice.pair(tl, "#pair2", { at: 3.3, out: 5.65, exit: "fade" });
+
+      tl.to({}, { duration: 0.001 }, 5.999);
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
